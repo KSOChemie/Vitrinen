@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kühlpack (Instant Ice Pack)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#5ec8e5;--acc2:#f2c14e}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}.calc input,.calc select{font:inherit;font-size:16px;min-height:44px;background:#0a0f13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.res{margin-top:16px}.res .big{font:600 40px/1 Sora,sans-serif}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Energie</span></div>
+<h1>Kühlpack (Instant Ice Pack)</h1>
+<p class="lead">Einmal kräftig drücken, und der Beutel wird eiskalt. Die Kälte entsteht, weil sich ein Salz in Wasser löst und dabei Wärme aus der Umgebung aufnimmt.</p>
+<div class="facts"><div><b>Produkt</b><span>DermaPlast Instant IcePack (Hartmann)</span></div><div><b>Inhalt laut Händlerangaben</b><span>Calciumammoniumnitrat und Wasser, in getrennten Kammern</span></div><div><b>Wirkdauer</b><span>etwa 30 Minuten</span></div><div><b>Vorgang</b><span>endothermer Lösevorgang</span></div><div><b>Lösungsenthalpie Ammoniumnitrat</b><span>ca. +26 kJ/mol</span></div></div>
+<h2>Was ist das?</h2>
+<p>Sofort-Kühlbeutel werden in der Ersten Hilfe und im Sport bei Prellungen, Verstauchungen und Zerrungen verwendet, wenn kein Kühlschrank in der Nähe ist. Im Inneren befinden sich zwei getrennte Bereiche: ein Salz und ein kleinerer Innenbeutel mit Wasser. Wird der Innenbeutel durch Drücken zum Platzen gebracht, mischen sich Wasser und Salz, und der Beutel kühlt innerhalb weniger Sekunden ab. Er kann nur einmal verwendet werden.</p>
+<p>Für den Beutel in der Vitrine wird als Inhalt <b>Calciumammoniumnitrat</b> angegeben, ein Salz aus Calcium-Ionen (Ca<sup>2+</sup>), Ammonium-Ionen (NH<sub>4</sub><sup>+</sup>) und Nitrat-Ionen (NO<sub>3</sub><sup>−</sup>). Früher wurde häufig reines Ammoniumnitrat verwendet, andere Produkte enthalten Harnstoff.</p>
+
+<h2>Warum wird es kalt?</h2>
+<p>Beim Lösen eines Salzes laufen zwei Vorgänge gleichzeitig ab (siehe <a href="loesevorgang.html">Lösevorgang</a>):</p>
+<p><b>1. Das Ionengitter wird aufgebrochen.</b> Dafür muss Energie aufgewendet werden, die Gitterenergie.<br>
+<b>2. Die Ionen werden hydratisiert.</b> Wasser-Moleküle lagern sich an, dabei wird Energie frei, die Hydratationsenthalpie.</p>
+<p>Bei Ammoniumnitrat und ähnlichen Salzen ist der Energiebedarf für das Aufbrechen des Gitters grösser als die Energie, die bei der Hydratation frei wird. Die fehlende Energie wird der Umgebung entzogen, also dem Wasser, dem Beutel und der verletzten Stelle. Ein solcher Vorgang heisst <b>endotherm</b>:</p>
+<div class="eq">NH<sub>4</sub>NO<sub>3</sub>(s) → NH<sub>4</sub><sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq) &nbsp;&nbsp; ΔH ≈ +26 kJ/mol</div>
+<p>Dass der Vorgang trotzdem von selbst abläuft, liegt an der <b>Entropie</b>: Die Ionen, die im Kristall fest angeordnet waren, können sich in der Lösung frei verteilen. Diese Zunahme an Unordnung ist so gross, dass sie den Energiebedarf mehr als ausgleicht.</p>
+
+<h2>Abschätzen: Wie kalt wird es?</h2>
+<figure class="fig">
+<div class="calc">
+<label>Salz <select id="salt"></select></label>
+<label>Masse Salz in g <input id="ms" type="number" min="5" max="400" step="5" value="180"></label>
+<label>Masse Wasser in g <input id="mw" type="number" min="20" max="500" step="10" value="160"></label>
+<label>Anfangstemperatur in °C <input id="t0" type="number" min="0" max="40" step="1" value="20"></label>
+</div>
+<div class="res"><div class="big" id="tend">–</div><div id="info" class="note"></div></div>
+<figcaption>Grobe Abschätzung ohne Wärmeaustausch mit der Umgebung. Berücksichtigt werden die Lösungsenthalpie, die Wärmekapazität von Wasser und Salz sowie die Löslichkeit: Sobald die Lösung bei der erreichten Temperatur gesättigt ist, löst sich kein weiteres Salz mehr. Die voreingestellten Mengen entsprechen ungefähr dem grossen Beutel, gerechnet mit Ammoniumnitrat.</figcaption>
+</figure>
+<p>Die Abschätzung zeigt auch, warum nicht beliebig viel Salz hilft: Je kälter die Lösung wird, desto weniger Salz löst sich, und der Abkühlvorgang bremst sich selbst. In der Praxis erreichen Sofort-Kühlbeutel Temperaturen um 0 °C, weil sie ständig Wärme aus der Umgebung aufnehmen.</p>
+
+<h2>Und umgekehrt: Wärme beim Lösen</h2>
+<p>Bei manchen Salzen überwiegt die Hydratationsenthalpie. Wasserfreies Calciumchlorid zum Beispiel erwärmt die Lösung beim Lösen deutlich (ΔH ≈ −81 kJ/mol). Solche Salze werden in Sofort-Wärmebeuteln verwendet. Im Rechner oben lässt sich das ausprobieren.</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Warum darf der Beutel nicht geöffnet und der Inhalt nicht getrunken werden?</summary><p>Ammoniumnitrat und verwandte Salze sind gesundheitsschädlich beim Verschlucken und reizen die Augen. Ausserdem sind Nitrate Düngemittel und gehören nicht ins Abwasser in grossen Mengen.</p></details>
+<details><summary>Wie viel Energie nimmt die Lösung von 80 g Ammoniumnitrat (1 mol) auf?</summary><p>Etwa 26 kJ. Diese Energie wird dem Wasser und der Umgebung entzogen. Zum Vergleich: Um 1 kg Wasser um 6 °C abzukühlen, müssen 25 kJ entzogen werden.</p></details>
+<details><summary>Warum kühlt gewöhnliches Kochsalz beim Lösen kaum ab?</summary><p>Bei Natriumchlorid sind Gitterenergie und Hydratationsenthalpie fast gleich gross. Die Lösungsenthalpie beträgt nur etwa +4 kJ/mol.</p></details>
+</section>
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul><li><a href="https://www.hartmann.info/en/products/first-aid/sports-products/dermaplast%C2%AE-active-instant-ice-pack">DermaPlast Active Instant Ice – Hartmann</a></li><li><a href="https://de.wikipedia.org/wiki/K%C3%A4ltepack">Kältepack – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/L%C3%B6sungsenthalpie">Lösungsenthalpie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Ammoniumnitrat">Ammoniumnitrat – Wikipedia</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Ammonium-nitrate">Ammoniumnitrat – PubChem (englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Kalkammonsalpeter">Calciumammoniumnitrat – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Endotherme_Reaktion">Endotherme Reaktion – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Entropie">Entropie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Gibbs-Energie">Gibbs-Energie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Calciumchlorid">Calciumchlorid – Wikipedia (Lösungswärme)</a></li><li><a href="https://de.wikipedia.org/wiki/Spezifische_W%C3%A4rmekapazit%C3%A4t">Spezifische Wärmekapazität – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/L%C3%B6slichkeit">Löslichkeit – Wikipedia</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+
+<script>{
+const S=[{n:'Ammoniumnitrat, NH₄NO₃',M:80.04,dH:25.7,cs:1.74,sol:T=>118+3.6*T},{n:'Harnstoff, CO(NH₂)₂',M:60.06,dH:15.4,cs:1.55,sol:T=>67+2.05*T},{n:'Kaliumchlorid, KCl',M:74.55,dH:17.2,cs:.69,sol:T=>28+.31*T},{n:'Natriumchlorid, NaCl',M:58.44,dH:3.9,cs:.86,sol:T=>35.7+.01*T},{n:'Calciumchlorid (wasserfrei), CaCl₂',M:110.98,dH:-81.3,cs:.67,sol:T=>59.5+.75*T}];
+const sel=document.getElementById('salt');sel.innerHTML=S.map((s,i)=>`<option value="${i}">${s.n}</option>`).join('');
+const $=id=>document.getElementById(id);
+function calc(){const s=S[+sel.value],ms=Math.max(0,+$('ms').value||0),mw=Math.max(1,+$('mw').value||1);let T=+$('t0').value||0,x=0;const Cp=mw*4.18+ms*s.cs;
+for(let k=0;k<4000&&x<ms;k++){const dm=Math.min(.25,ms-x);const Tn=T-dm/s.M*s.dH*1000/Cp;if((x+dm)>s.sol(Math.min(Tn,T))*mw/100)break;x+=dm;T=Tn}
+$('tend').textContent=T.toFixed(1)+' °C';$('tend').style.color=T<(+$('t0').value)?'#5ec8e5':'#f0884a';
+$('info').textContent=`Gelöst: ${Math.round(x)} g von ${ms} g. Energie ${s.dH>0?'aufgenommen':'abgegeben'}: ${Math.abs(x/s.M*s.dH).toFixed(1)} kJ.${x<ms-0.5?' Rest bleibt ungelöst (Lösung gesättigt).':''}`}
+['salt','ms','mw','t0'].forEach(i=>$(i).addEventListener('input',calc));calc();
+}</script>
+</body>
+</html>

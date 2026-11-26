@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrinenobjekte Chemie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.grp{margin-top:30px}
+.grp h2{margin:0 0 10px}
+.list{display:flex;flex-wrap:wrap;gap:8px}
+.list a,.list span{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;font-size:15px;text-decoration:none}
+.list a{background:var(--acc);color:var(--bg);font-weight:700}
+.list span{background:var(--panel);color:var(--mute);border:1px solid var(--line)}
+.legend{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>Fachschaft Chemie</span></div>
+<h1>Vitrinenobjekte</h1>
+<p class="lead">Hintergründe zu den Anschauungsobjekten in unseren Vitrinen: Was ist das, wie funktioniert es, und was hat es mit Chemie zu tun?</p>
+<p class="legend">Farbig: Seite fertig · Grau: in Arbeit</p>
+<div id="g"></div>
+</main>
+<script>{
+const G=[
+['Analytik',[['Massenspektrometrie','massenspektrometrie'],['Quadrupol-Massenspektrometer','quadrupol-ms']]],
+['Indikatoren und Farbstoffe',[['Bromthymolblau','bromthymolblau'],['Phenolphthalein','phenolphthalein'],['Methylorange','methylorange'],['Thymolblau','thymolblau'],['Universalindikator','universalindikator'],['Orange II','orange-ii']]],
+['Energie im Beutel',[['Wärmebeutel (Natriumacetat)','waermebeutel'],['Kühlpack (Instant Ice Pack)','kuehlpack']]],
+['Salze, Minerale und Kristalle',[['Kaliumaluminiumsulfat (Alaun)','alaun'],['Kupfer(II)-sulfat','kupfersulfat'],['Pyrit','pyrit'],['Fluorit','fluorit'],['Rosenquarz','rosenquarz'],['Amethyst','amethyst'],['Quarzgeode','quarzgeode'],['Kyanit (blau und schwarz)','kyanit'],['Gelber Calcit','calcit'],['Siliciumcarbid','siliciumcarbid']]],
+['Grundkonzepte',[['Lösevorgang von Salzen in Wasser','loesevorgang'],['Dichteanomalie von Wasser','dichteanomalie'],['Molares Gasvolumen','molares-gasvolumen']]],
+['Stoffe des Alltags',[['Benzol','benzol'],['Fett','fett'],['Glycerin','glycerin'],['Koffein','koffein'],['Ascorbinsäure (Vitamin C)','ascorbinsaeure'],['Acetylsalicylsäure (Aspirin)','acetylsalicylsaeure']]],
+['Nahrungsergänzung und Sporternährung',[['Nahrungsergänzungsmittel','nahrungsergaenzungsmittel'],['Proteinshakes','proteinshakes'],['Essentielle Aminosäuren','essentielle-aminosaeuren'],['Kreatin','kreatin'],['Collagen','collagen'],['Vitamin-C-Komplex','vitamin-c-komplex'],['Magnesiumbisglycinat','magnesiumbisglycinat'],['Magnesium Vital','magnesium-vital'],['Kaliumcitrat','kaliumcitrat'],['Kupfer','kupfer'],['Coenzym Q10','coenzym-q10'],['Haematozym','haematozym']]],
+['Arzneimittel',[['Inflamac (Diclofenac)','diclofenac'],['Spiricort (Prednisolon)','prednisolon'],['Cetrin (Cetirizin)','cetirizin'],['Xanax (Alprazolam)','alprazolam'],['Pantoprazol (Protonenpumpenhemmer)','pantoprazol'],['Ritalin (Methylphenidathydrochlorid)','methylphenidat'],['Tramadol','tramadol'],['Allopurinol','allopurinol'],['Bisoprolol','bisoprolol'],['Tambocor (Flecainid)','flecainid']]],
+['Hormone und Verhütung',[['Antibabypille','antibabypille'],['Kupferspirale','kupferspirale']]],
+['Psychoaktive Stoffe',[['Meskalin','meskalin'],['LSD','lsd'],['Bilsenkraut','bilsenkraut'],['Ecstasy (MDMA)','mdma'],['Rohypnol (Flunitrazepam)','rohypnol']]]
+];
+document.getElementById('g').innerHTML=G.map(([t,l])=>`<section class="grp"><h2>${t}</h2><div class="list">${l.map(([n,f])=>f?`<a href="objekte/${f}.html">${n}</a>`:`<span>${n}</span>`).join('')}</div></section>`).join('');
+}</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Massenspektrometrie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#4fd1b5;--acc2:#f2c14e}.ms{position:relative;height:260px}.ms svg{position:absolute;inset:0;width:100%;height:100%}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Analytik</span></div>
+<h1>Massenspektrometrie</h1>
+<p class="lead">Aus einem Strichmuster auf die Struktur schliessen: Ein Massenspektrum verrät die Masse eines Moleküls, seine Bruchstücke und sogar, welche Elemente es enthält.</p>
+<div class="facts"><div><b>Messgrösse</b><span>m/z, Masse-Ladungs-Verhältnis der Ionen</span></div><div><b>Probenmenge</b><span>oft weniger als ein Mikrogramm</span></div><div><b>Wichtige Ionisierungsarten</b><span>Elektronenstoss (EI), Elektrospray (ESI)</span></div><div><b>Anwendungen</b><span>Strukturaufklärung, Doping- und Lebensmittelanalytik, Medizin, Umwelt</span></div></div>
+<h2>Was ist das?</h2>
+<p>Ein Massenspektrometer wandelt Moleküle in Ionen um, trennt sie nach ihrem Masse-Ladungs-Verhältnis m/z und zählt, wie viele Ionen jeder Sorte ankommen. Wie das Gerät funktioniert, ist auf der Seite <a href="quadrupol-ms.html">Quadrupol-Massenspektrometer</a> erklärt. Hier geht es um das Ergebnis: das <b>Massenspektrum</b> und was sich daraus ablesen lässt.</p>
+
+<h2>Ionisierung durch Elektronenstoss</h2>
+<p>Bei der klassischen Elektronenstoss-Ionisierung (EI) werden die gasförmigen Moleküle mit schnellen Elektronen beschossen (meist 70 eV). Trifft ein Elektron ein Molekül, schlägt es ein Elektron heraus, und es entsteht ein positiv geladenes Radikal-Ion, das <b>Molekül-Ion</b> M<sup>+•</sup>. Seine Masse entspricht der Molekülmasse. Die aufgenommene Energie ist aber so gross, dass viele Molekül-Ionen in kleinere Bruchstücke zerfallen: in ein geladenes <b>Fragment-Ion</b> und ein neutrales Teilchen, das nicht registriert wird.</p>
+<div class="eq">M + e<sup>−</sup> → M<sup>+•</sup> + 2 e<sup>−</sup> &nbsp;&nbsp;&nbsp; M<sup>+•</sup> → Fragment<sup>+</sup> + neutrales Bruchstück</div>
+
+<h2>Ein Spektrum lesen</h2>
+<p><b>Molekül-Ion:</b> Das Signal mit der grössten Masse (abgesehen von Isotopen-Signalen) liefert meist die molare Masse.<br>
+<b>Basispeak:</b> Das höchste Signal wird gleich 100 % gesetzt; alle anderen werden relativ dazu angegeben. Es gehört zum stabilsten oder am häufigsten gebildeten Ion.<br>
+<b>Fragmente:</b> Die Massendifferenzen verraten, was abgespalten wurde, zum Beispiel 15 (CH<sub>3</sub>), 17 (OH), 18 (H<sub>2</sub>O) oder 29 (C<sub>2</sub>H<sub>5</sub> oder CHO).<br>
+<b>Isotopenmuster:</b> Chlor (<sup>35</sup>Cl : <sup>37</sup>Cl ≈ 3 : 1) und Brom (<sup>79</sup>Br : <sup>81</sup>Br ≈ 1 : 1) erzeugen typische Signalpaare im Abstand von 2 Einheiten.</p>
+
+<figure class="fig"><div class="mode ctrl" id="sel" style="margin:0 0 10px"></div><div class="ms"><svg id="sp"></svg></div><div id="info" class="note"></div>
+<figcaption>Vereinfachte EI-Massenspektren (nur die wichtigsten Signale, Intensitäten gerundet nach Referenzspektren der NIST-Datenbank). Ein Klick auf ein Signal zeigt seine Zuordnung.</figcaption></figure>
+
+<h2>Hochaufgelöste Massenspektrometrie</h2>
+<p>Moderne Geräte messen m/z auf vier oder mehr Nachkommastellen genau. Das ist möglich, weil die Atommassen keine ganzen Zahlen sind: <sup>1</sup>H hat 1.0078 u, <sup>16</sup>O 15.9949 u, <sup>14</sup>N 14.0031 u. Kohlenstoffmonoxid (CO, 27.9949 u) und Stickstoff (N<sub>2</sub>, 28.0061 u) haben beide die Nominalmasse 28, lassen sich hochaufgelöst aber eindeutig unterscheiden. So kann aus einer einzigen, genauen Masse die Summenformel bestimmt werden.</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Im Spektrum eines unbekannten Stoffes erscheinen zwei Signale bei m/z 156 und 158 mit gleicher Höhe. Was lässt sich daraus schliessen?</summary><p>Das Molekül enthält sehr wahrscheinlich ein Brom-Atom (<sup>79</sup>Br und <sup>81</sup>Br etwa im Verhältnis 1 : 1). Es könnte zum Beispiel Brombenzol sein (C<sub>6</sub>H<sub>5</sub>Br, 156/158).</p></details>
+<details><summary>Warum erscheinen die neutralen Bruchstücke nicht im Spektrum?</summary><p>Nur geladene Teilchen werden durch die elektrischen Felder abgelenkt, sortiert und im Detektor registriert. Neutrale Teilchen werden abgepumpt.</p></details>
+<details><summary>Warum ist das Molekül-Ion von Ethanol so klein, das von Benzol aber der Basispeak?</summary><p>Im Benzol-Ion verteilt sich die positive Ladung über das ganze π-System; es ist stabil und zerfällt kaum. Das Ethanol-Ion zerfällt leicht in das stabilere Ion CH<sub>2</sub>OH<sup>+</sup> (m/z 31).</p></details>
+</section>
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul><li><a href="https://de.wikipedia.org/wiki/Massenspektrometrie">Massenspektrometrie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Elektronenstoßionisation">Elektronenstoßionisation – Wikipedia</a></li><li><a href="https://webbook.nist.gov/chemistry/">NIST Chemistry WebBook (Referenzspektren, englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Elektronensto%C3%9Fionisation">Elektronenstoßionisation – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Brom#Isotope">Isotopenmuster: Brom – Wikipedia (Isotope)</a></li><li><a href="https://de.wikipedia.org/wiki/Chlor#Isotope">Chlor – Wikipedia (Isotope)</a></li><li><a href="https://de.wikipedia.org/wiki/Atomare_Masseneinheit">Atomare Masseneinheit – Wikipedia</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+
+<script>{
+const S={
+'Ethanol':{f:'C₂H₅OH, M = 46 g/mol',p:[[27,20,'C₂H₃⁺'],[29,22,'C₂H₅⁺ bzw. CHO⁺'],[31,100,'CH₂OH⁺: Abspaltung von CH₃ (Basispeak)'],[45,50,'C₂H₅O⁺: Abspaltung von H'],[46,22,'Molekül-Ion C₂H₅OH⁺•']]},
+'Benzol':{f:'C₆H₆, M = 78 g/mol',p:[[39,12,'C₃H₃⁺'],[50,15,'C₄H₂⁺•'],[51,17,'C₄H₃⁺'],[52,19,'C₄H₄⁺•: Abspaltung von C₂H₂'],[77,20,'C₆H₅⁺: Abspaltung von H'],[78,100,'Molekül-Ion C₆H₆⁺• (Basispeak)'],[79,7,'Molekül-Ion mit einem ¹³C-Atom']]},
+'Chlorbenzol':{f:'C₆H₅Cl, M = 112.6 g/mol',p:[[50,15,'C₄H₂⁺•'],[51,20,'C₄H₃⁺'],[77,55,'C₆H₅⁺: Abspaltung von Cl'],[112,100,'Molekül-Ion mit ³⁵Cl (Basispeak)'],[114,32,'Molekül-Ion mit ³⁷Cl (Verhältnis ca. 3 : 1)']]},
+'Brommethan':{f:'CH₃Br, M = 94.9 g/mol',p:[[15,12,'CH₃⁺: Abspaltung von Br'],[79,8,'⁷⁹Br⁺'],[81,8,'⁸¹Br⁺'],[94,100,'Molekül-Ion mit ⁷⁹Br (Basispeak)'],[96,95,'Molekül-Ion mit ⁸¹Br (Verhältnis ca. 1 : 1)']]}};
+const sel=document.getElementById('sel'),sp=document.getElementById('sp'),info=document.getElementById('info');let cur='Ethanol',pk=null;
+sel.innerHTML=Object.keys(S).map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('');
+sel.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.k;pk=null;draw()}});
+function draw(){sel.querySelectorAll('button').forEach(b=>b.classList.toggle('ghost',b.dataset.k!==cur));
+const d=S[cur],mx=Math.max(...d.p.map(q=>q[0]))+8,W=sp.clientWidth,H=sp.clientHeight;if(!W)return;const L=40,R=12,T=24,B=40,x=m=>L+m/mx*(W-L-R),y=v=>T+(1-v/100)*(H-T-B);
+let s=`<g font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#9aa7b3"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#2a343e"/>`;
+for(const v of [0,50,100])s+=`<text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+const step=mx>80?20:10;for(let m=0;m<=mx;m+=step)s+=`<text x="${x(m)}" y="${H-B+18}" text-anchor="middle">${m}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">m/z</text><text x="12" y="${T}" transform="rotate(-90 12 ${T})" text-anchor="end">rel. Intensität in %</text>`;
+d.p.forEach((q,i)=>{const on=pk===i;s+=`<g data-i="${i}" style="cursor:pointer"><rect x="${x(q[0])-8}" y="${T}" width="16" height="${H-B-T}" fill="transparent"/><rect x="${x(q[0])-2.5}" y="${y(q[1])}" width="5" height="${H-B-y(q[1])}" fill="${on?'#f2c14e':'#4fd1b5'}"/><text x="${x(q[0])}" y="${y(q[1])-6}" text-anchor="middle" fill="${on?'#f2c14e':'#c9d3dc'}">${q[0]}</text></g>`});
+sp.innerHTML=s+'</g>';info.textContent=d.f+(pk!==null?` · m/z ${d.p[pk][0]}: ${d.p[pk][2]}`:' · Signal anklicken für die Zuordnung.')}
+sp.addEventListener('click',e=>{const g=e.target.closest('g[data-i]');if(g){pk=+g.dataset.i;draw()}});
+new ResizeObserver(draw).observe(sp);draw();
+}</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molares Gasvolumen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#7ab8ff;--acc2:#f2c14e}.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}.calc input{font:inherit;font-size:16px;min-height:44px;background:#0a0f13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.res{margin:16px 0}.res .big{font:600 40px/1 Sora,sans-serif}.mass .row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}.mass .bar{height:14px;background:#0a0f13;border-radius:7px;overflow:hidden}.mass .bar i{display:block;height:100%;background:var(--acc)}.mass b{text-align:right;white-space:nowrap}.mass .dev{position:relative}.mass .dev i{position:absolute;top:0;bottom:0}.mass .dev em{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px solid #9aa7b3}.chart{position:relative;height:260px}.chart svg{position:absolute;inset:0;width:100%;height:100%}@media(max-width:480px){.mass .row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.2em;font-size:13px}}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Grundkonzepte</span></div>
+<h1>Molares Gasvolumen</h1>
+<p class="lead">Ein Mol eines beliebigen Gases füllt bei gleicher Temperatur und gleichem Druck immer gleich viel Raum. Der Würfel in der Vitrine macht dieses Volumen sichtbar.</p>
+<div class="facts"><div><b>Molares Volumen bei 0 °C und 1013 hPa</b><span>22.4 L/mol (Würfel mit 28.2 cm Kantenlänge)</span></div><div><b>Bei 20 °C und 1013 hPa</b><span>24.1 L/mol</span></div><div><b>Bei 25 °C und 1013 hPa</b><span>24.8 L/mol</span></div><div><b>Teilchen pro Mol (Avogadro-Konstante)</b><span>6.022·10<sup>23</sup> mol<sup>−1</sup></span></div></div>
+<h2>Was ist zu sehen?</h2>
+<p>Der durchsichtige Würfel in der Vitrine hat das Volumen, das ein Mol eines Gases einnimmt. Ein Mol sind 6.022·10<sup>23</sup> Teilchen. Ob der Würfel mit Wasserstoff, Sauerstoff, Kohlenstoffdioxid oder Luft gefüllt wäre: Das Volumen wäre bei gleicher Temperatur und gleichem Druck immer dasselbe, rund 22.4 L bei 0 °C und 24 L bei Raumtemperatur. Die Massen wären aber sehr verschieden.</p>
+
+<h2>Satz von Avogadro</h2>
+<p>Schon 1811 vermutete der italienische Physiker Amedeo Avogadro: <b>Gleiche Volumina verschiedener Gase enthalten bei gleicher Temperatur und gleichem Druck gleich viele Teilchen.</b> Das klingt zunächst überraschend, denn ein Kohlenstoffdioxid-Molekül ist viel grösser als ein Wasserstoff-Molekül.</p>
+<p>Die Erklärung: In einem Gas sind die Teilchen sehr weit voneinander entfernt. Bei Raumtemperatur beträgt der mittlere Abstand zwischen zwei Molekülen etwa 3.4 nm, ein Molekül selbst ist nur rund 0.3 nm gross. Die Teilchen selbst füllen nur etwa ein Tausendstel des Volumens, der Rest ist leerer Raum. Wie viel Platz ein Gas braucht, hängt deshalb fast nur von der Anzahl der Teilchen ab, von ihrer Bewegungsenergie (Temperatur) und vom Druck, aber kaum von ihrer Grösse.</p>
+<div class="eq">p · V = n · R · T &nbsp;&nbsp;⇒&nbsp;&nbsp; V<sub>m</sub> = V / n = R · T / p &nbsp;&nbsp;&nbsp; (R = 8.314 J/(mol·K))</div>
+
+<h2>Rechner</h2>
+<figure class="fig">
+<div class="calc">
+<label>Temperatur in °C <input id="t" type="number" step="1" value="0"></label>
+<label>Druck in hPa <input id="p" type="number" step="1" value="1013"></label>
+</div>
+<div class="res"><div class="big" id="vm"></div><div id="edge" class="note"></div></div>
+<div class="mass" id="mass"></div>
+<figcaption>Molares Volumen nach der Gleichung für ideale Gase und Masse eines Würfels mit diesem Volumen, gefüllt mit verschiedenen Gasen. Bei echten Gasen weichen die Werte unter Normalbedingungen um höchstens etwa 1 % ab.</figcaption>
+</figure>
+
+<h2>Ideales und reales Gas</h2>
+<p>Der Wert 22.4 L/mol gilt streng genommen nur für ein <b>ideales Gas</b>. Dieses Modell nimmt an, dass die Teilchen selbst kein Volumen haben und dass sie sich gegenseitig weder anziehen noch abstossen. Echte Gase erfüllen das nur ungefähr. Zwei Effekte führen zu Abweichungen:</p>
+<p><b>Anziehung zwischen den Teilchen</b> (Van-der-Waals-Kräfte, Dipol-Dipol-Kräfte, Wasserstoffbrücken): Die Teilchen halten sich gegenseitig ein wenig zusammen, das Gas nimmt etwas <b>weniger</b> Raum ein. Das ist bei Gasen mit grossen oder polaren Molekülen ausgeprägt, die sich leicht verflüssigen lassen, etwa Kohlenstoffdioxid, Ammoniak, Chlor oder Schwefeldioxid.<br>
+<b>Eigenvolumen der Teilchen:</b> Die Teilchen brauchen selbst etwas Platz. Bei sehr kleinen Teilchen mit kaum Anziehung, wie Wasserstoff und Helium, überwiegt dieser Effekt, und das Volumen ist etwas <b>grösser</b> als beim idealen Gas.</p>
+<figure class="fig"><div class="mode ctrl" style="margin:0 0 10px"><button type="button" data-s="0">Massstab ab 0 L</button><button type="button" class="ghost" data-s="1">vergrössert (ab 21.8 L)</button></div><div id="real" class="mass"></div>
+<figcaption>Molares Volumen realer Gase bei 0 °C und 1013 hPa, berechnet aus der gemessenen Dichte unter Normbedingungen (V<sub>m</sub> = M / ρ), im Vergleich zum idealen Gas (22.41 L/mol). Die Länge der Balken entspricht dem Volumen. Im Massstab ab 0 L sind die Unterschiede kaum zu sehen, so klein sind sie; die vergrösserte Ansicht beginnt bei 21.8 L und macht sie sichtbar.</figcaption></figure>
+<p>Bei Normalbedingungen sind die Abweichungen klein, höchstens etwa 2 %. Sie werden aber grösser, je höher der Druck und je tiefer die Temperatur ist, denn dann rücken die Teilchen näher zusammen. Kurz vor der Verflüssigung weicht ein Gas stark vom idealen Verhalten ab.</p>
+
+<h2>Wozu ist das nützlich?</h2>
+<p>Mit dem molaren Volumen lassen sich Gasvolumina und Stoffmengen direkt ineinander umrechnen. Wird zum Beispiel 1 g Magnesium in Salzsäure gelöst, entstehen 0.041 mol Wasserstoff, bei Raumtemperatur also knapp 1 L Gas. In der Stöchiometrie gilt deshalb: n = V / V<sub>m</sub>. Auch die Dichte eines Gases lässt sich so abschätzen: ρ = M / V<sub>m</sub>. Kohlenstoffdioxid (M = 44 g/mol) ist dichter als Luft (M ≈ 29 g/mol) und sammelt sich in Kellern und Gärkellern am Boden, was gefährlich werden kann.</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Ein Ballon ist mit Helium gefüllt, ein gleich grosser mit Kohlenstoffdioxid. Welcher steigt, welcher sinkt?</summary><p>Beide enthalten gleich viele Teilchen. Helium (4 g/mol) ist leichter als Luft (29 g/mol), der Ballon steigt. Kohlenstoffdioxid (44 g/mol) ist schwerer, der Ballon sinkt.</p></details>
+<details><summary>Wie viele Moleküle befinden sich in 1 L Luft bei 0 °C?</summary><p>n = 1 L / 22.4 L/mol ≈ 0.0446 mol, also 0.0446 · 6.022·10<sup>23</sup> ≈ 2.7·10<sup>22</sup> Moleküle.</p></details>
+<details><summary>Warum gilt das molare Volumen nicht für Wasser bei 20 °C?</summary><p>Bei 20 °C ist Wasser flüssig. In Flüssigkeiten berühren sich die Teilchen fast, und ihre Grösse und die Anziehungskräfte bestimmen das Volumen. Ein Mol flüssiges Wasser hat nur 18 mL.</p></details>
+</section>
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul><li><a href="https://de.wikipedia.org/wiki/Molares_Volumen">Molares Volumen – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Avogadrosches_Gesetz">Satz von Avogadro – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Thermische_Zustandsgleichung_idealer_Gase">Allgemeine Gasgleichung – Wikipedia</a></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?mvolstd">CODATA 2018: Molares Volumen des idealen Gases (NIST, englisch)</a></li><li><a href="https://physics.nist.gov/cgi-bin/cuu/Value?na">CODATA 2018: Avogadro-Konstante (NIST, englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Amedeo_Avogadro">Amedeo Avogadro – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Ideales_Gas">Ideales Gas – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Reales_Gas">Reales Gas – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Van-der-Waals-Gleichung">Van-der-Waals-Gleichung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Normalbedingungen">Normalbedingungen – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Dichte#Gase">Gasdichten unter Normbedingungen: Dichte – Wikipedia (Tabelle Gase)</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+
+<script>{
+const G=[['Wasserstoff, H₂',2.016],['Helium, He',4.003],['Stickstoff, N₂',28.01],['Luft (Gemisch)',28.96],['Sauerstoff, O₂',32.00],['Kohlenstoffdioxid, CO₂',44.01],['Butan, C₄H₁₀',58.12]];
+const $=i=>document.getElementById(i);
+function calc(){const T=(+$('t').value||0)+273.15,p=(+$('p').value||1013)*100;if(T<=0){$('vm').textContent='T muss über −273.15 °C liegen';return}
+const V=8.314*T/p*1000,a=Math.cbrt(V/1000)*100;$('vm').textContent=V.toFixed(1)+' L/mol';$('edge').textContent=`Würfel mit ${a.toFixed(1)} cm Kantenlänge`;
+const mx=Math.max(...G.map(g=>g[1]));$('mass').innerHTML=G.map(([n,M])=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${M/mx*100}%"></i></div><b>${M.toFixed(1)} g</b></div>`).join('')}
+['t','p'].forEach(i=>$(i).addEventListener('input',calc));calc();
+const RG=[['Wasserstoff, H₂',2.016,.08988],['Helium, He',4.003,.1785],['Stickstoff, N₂',28.013,1.2506],['Sauerstoff, O₂',31.999,1.429],['Argon, Ar',39.948,1.784],['Kohlenstoffdioxid, CO₂',44.01,1.977],['Ammoniak, NH₃',17.031,.771],['Chlor, Cl₂',70.906,3.214],['Schwefeldioxid, SO₂',64.066,2.926]];
+const Vid=22.414;let zoom=false;
+function real(){const lo=zoom?21.8:0,hi=22.5,w=v=>(v-lo)/(hi-lo)*100;
+const rows=RG.map(([n,M,r])=>{const V=M/r;return[n,V,V<Vid-0.005?'#f0884a':V>Vid+0.005?'#5ec8e5':'#c9d3dc',0]});rows.splice(2,0,['Ideales Gas',Vid,'#9aa7b3',1]);
+$('real').innerHTML=rows.map(([n,V,c,id])=>`<div class="row"${id?' style="margin:10px 0;padding:6px 0;border-top:1px dashed #2a343e;border-bottom:1px dashed #2a343e"':''}><span>${id?'<b style="text-align:left">'+n+'</b>':n}</span><div class="bar"><i style="width:${w(V)}%;background:${c}"></i></div><b>${V.toFixed(2)} L</b></div>`).join('')+'<p class="note" style="margin:8px 0 0">Orange: kleiner als beim idealen Gas (Anziehung überwiegt). Blau: grösser (Eigenvolumen überwiegt).</p>'}
+const mb=document.querySelectorAll('.mode button');mb.forEach(b=>b.addEventListener('click',()=>{zoom=b.dataset.s==='1';mb.forEach(x=>x.classList.toggle('ghost',x!==b));real()}));real();
+}</script>
+</body>
+</html>

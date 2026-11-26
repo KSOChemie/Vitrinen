@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proteinshakes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#8ab4d8;--acc2:#f2c14e}.chart{position:relative;height:280px}.chart svg{position:absolute;inset:0;width:100%;height:100%}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Nahrungsergänzung und Sporternährung</span></div>
+<h1>Proteinshakes</h1>
+<p class="lead">Molkenprotein, Recovery-Shakes und Kohlenhydratpulver: Was steckt chemisch drin, und wie viel Eiweiss braucht der Körper wirklich?</p>
+<div class="facts"><div><b>Hauptbestandteil</b><span>Molkenprotein (Whey), oft 70–80 % Protein</span></div><div><b>Herkunft</b><span>Nebenprodukt der Käseherstellung</span></div><div><b>Bedarf Erwachsene</b><span>etwa 0.8 g Protein pro kg Körpermasse und Tag</span></div><div><b>Bedarf Kraftsport</b><span>etwa 1.2–2.0 g pro kg und Tag</span></div><div><b>Typische Portion</b><span>30 g Pulver ≈ 20–25 g Protein</span></div><div><b>Verwandte Seiten</b><span><a href="essentielle-aminosaeuren.html">Aminosäuren</a>, <a href="kreatin.html">Kreatin</a></span></div></div>
+<h2>Was liegt in der Vitrine?</h2>
+<p>Die Vitrine zeigt mehrere typische Sportprodukte: ein reines <b>Molkenproteinpulver</b> (Whey Protein), einen <b>Recovery-Shake</b>, der Kohlenhydrate und Protein kombiniert (laut Hersteller mit Molkenprotein, Leucin und Glutamin), einen <b>Carbo-Loader</b> aus Kohlenhydraten und Elektrolyten sowie ein <b>Pre-Workout-Pulver</b>. Pre-Workout-Produkte enthalten typischerweise <a href="koffein.html">Koffein</a> und weitere anregende Stoffe; die genaue Zusammensetzung steht auf der Packung.</p>
+
+<h2>Proteine: lange Ketten aus Aminosäuren</h2>
+<p>Proteine (Eiweisse) sind Makromoleküle aus <b>Aminosäuren</b>, die über <b>Peptidbindungen</b> verknüpft sind. Bei der Bildung einer Peptidbindung reagiert die Carboxylgruppe einer Aminosäure mit der Aminogruppe der nächsten; dabei wird ein Wasser-Molekül abgespalten (Kondensation):</p>
+<div class="eq">R<sub>1</sub>–COOH + H<sub>2</sub>N–R<sub>2</sub> → R<sub>1</sub>–CO–NH–R<sub>2</sub> + H<sub>2</sub>O</div>
+<p>Bei der Verdauung läuft die Reaktion rückwärts: Enzyme im Magen und Dünndarm (Proteasen) spalten die Peptidbindungen durch <b>Hydrolyse</b>. Ins Blut gelangen einzelne Aminosäuren sowie kurze Bruchstücke aus zwei oder drei Aminosäuren. Der Körper baut daraus seine eigenen Proteine auf. Ein Proteinpulver liefert also keine «Muskelproteine», sondern Bausteine. Welche das sind, ist auf der Seite <a href="essentielle-aminosaeuren.html">Essentielle Aminosäuren</a> beschrieben.</p>
+
+<h2>Was ist Whey?</h2>
+<p>Milch enthält etwa 3.3 % Protein. Rund 80 % davon sind <b>Caseine</b>, 20 % <b>Molkenproteine</b>. Bei der Käseherstellung werden die Caseine durch Lab oder Säure ausgefällt und bilden den Käsebruch. Zurück bleibt die Molke mit den gelösten Molkenproteinen, vor allem β-Lactoglobulin und α-Lactalbumin. Durch Filtration und Trocknung entsteht daraus ein Pulver mit 70 bis 90 % Protein. Was früher ein Abfallprodukt war, ist heute ein wichtiges Handelsgut.</p>
+<p>Molkenproteine sind gut löslich, werden rasch verdaut und enthalten viel <b>Leucin</b>. Diese Aminosäure wirkt in der Muskelzelle als Signal, das den Aufbau neuer Muskelproteine anregt. Caseine flocken dagegen im sauren Magen aus und werden langsamer verdaut.</p>
+<p>Wird ein Proteinpulver erhitzt, zum Beispiel beim Backen, <b>denaturieren</b> die Proteine: Ihre räumliche Faltung geht verloren, weil Wasserstoffbrücken und andere schwache Wechselwirkungen aufbrechen. Für die Ernährung ist das unerheblich; die Peptidbindungen und damit die Aminosäuren bleiben erhalten, und die Verdauung entfaltet die Proteine ohnehin.</p>
+
+<h2>Wie viel Protein wird gebraucht?</h2>
+<p>Für Erwachsene empfehlen die Fachgesellschaften etwa <b>0.8 g Protein pro Kilogramm Körpermasse und Tag</b>. Bei regelmässigem Kraft- oder intensivem Ausdauertraining liegt der Bedarf höher, bei etwa 1.2 bis 2.0 g pro Kilogramm. Für eine 70 kg schwere Person sind das 56 g ohne und bis zu 140 g mit sehr intensivem Training. Diese Mengen lassen sich in der Regel mit normalen Lebensmitteln erreichen, wie der Rechner zeigt:</p>
+<figure class="fig">
+<div class="ctrl"><label>Körpermasse <input type="range" id="km" min="40" max="110" value="65"><b id="kmv"></b></label></div>
+<div class="mode ctrl" id="fk" style="margin:10px 0"></div>
+<div class="mode ctrl" id="fd" style="margin:10px 0"></div>
+<div class="chart" style="height:120px"><svg id="pb"></svg></div>
+<div id="pv" class="note"></div>
+<figcaption>Proteinmengen pro Portion gerundet nach Nährwerttabellen. Ein Klick auf ein Lebensmittel fügt es zum Tag hinzu oder entfernt es.</figcaption></figure>
+<p>Zusätzliches Protein, das nicht für den Aufbau gebraucht wird, baut der Körper ab. Die Kohlenstoff-Gerüste werden zur Energiegewinnung genutzt, der Stickstoff wird in der Leber zu <b>Harnstoff</b> umgewandelt und über die Nieren ausgeschieden. Mehr Protein als nötig baut also nicht mehr Muskeln auf. Entscheidend sind das Training, eine ausreichende Gesamtenergie und eine über den Tag verteilte Eiweisszufuhr.</p>
+
+<h2>Recovery-Shake und Carbo-Loader</h2>
+<p>Nach langen Ausdauerbelastungen sind die <b>Glykogenspeicher</b> in Muskeln und Leber teilweise geleert. Glykogen ist ein stark verzweigtes Polysaccharid aus Glucose-Einheiten. Recovery-Shakes kombinieren deshalb schnell verfügbare Kohlenhydrate zum Auffüllen der Speicher mit Protein. Carbo-Loader enthalten vor allem Kohlenhydrate, oft spezielle Stärken aus langen, verzweigten Glucose-Ketten, die den Magen rasch verlassen. Sie sind für Wettkämpfe über mehrere Stunden gedacht. Für ein normales Training von einer Stunde reicht eine gewöhnliche Mahlzeit.</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Mit welchem Nachweis lassen sich Proteine im Labor erkennen?</summary><p>Mit der Biuret-Reaktion: In alkalischer Lösung bilden Kupfer(II)-Ionen mit den Peptidbindungen einen violetten Komplex. Je mehr Peptidbindungen vorhanden sind, desto intensiver ist die Farbe.</p></details>
+<details><summary>Warum wird Milch sauer «dick», Molke aber nicht?</summary><p>Beim Ansäuern sinkt der pH-Wert auf etwa 4.6. Das ist der isoelektrische Punkt der Caseine: Ihre Moleküle tragen dann keine Nettoladung mehr, stossen sich nicht mehr ab und flocken aus. Die Molkenproteine bleiben bei diesem pH-Wert gelöst.</p></details>
+</section>
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul><li><a href="https://de.wikipedia.org/wiki/Molkenprotein">Molkenprotein – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Casein">Casein – Wikipedia (isoelektrischer Punkt, Käseherstellung)</a></li><li><a href="https://de.wikipedia.org/wiki/Peptidbindung">Peptidbindung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Denaturierung_(Biochemie)">Denaturierung (Biochemie) – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Harnstoffzyklus">Harnstoffzyklus – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Glykogen">Glykogen – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Biuretreaktion">Biuretreaktion – Wikipedia</a></li><li><a href="https://www.dge.de/wissenschaft/referenzwerte/protein/">DGE: Referenzwerte Protein</a></li><li><a href="https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8">ISSN Position Stand: Protein and exercise (2017)</a></li><li><a href="https://naehrwertdaten.ch">Schweizer Nährwertdatenbank</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+
+<script>{
+const F=[["2 dl Milch", 7], ["150 g Joghurt nature", 6], ["250 g Magerquark", 30], ["2 Eier", 13], ["100 g Vollkornbrot", 8], ["60 g Haferflocken", 8], ["120 g Pouletbrust", 28], ["200 g Linsen (gekocht)", 18], ["150 g Tofu", 18], ["50 g Hartkäse", 13], ["30 g Nüsse", 6], ["1 Shake (30 g Whey-Pulver)", 23]];let sel=new Set([0,3,4,6,7]),fac=0.8;
+const km=document.getElementById('km'),kmv=document.getElementById('kmv'),fk=document.getElementById('fk'),fd=document.getElementById('fd'),sv=document.getElementById('pb'),pv=document.getElementById('pv');
+const K=[['kaum Sport',0.8],['Ausdauersport',1.2],['Kraftsport',1.6]];
+fk.innerHTML=K.map(([n,v])=>`<button type="button" data-f="${v}">${n} (${v.toFixed(1)} g/kg)</button>`).join('');
+fd.innerHTML=F.map(([n,g],i)=>`<button type="button" data-i="${i}" style="font-weight:400">${n}: ${g} g</button>`).join('');
+fk.onclick=e=>{const b=e.target.closest('button');if(b){fac=+b.dataset.f;draw()}};
+fd.onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);draw()}};
+km.oninput=draw;
+function draw(){const m=+km.value;kmv.textContent=m+' kg';fk.querySelectorAll('button').forEach(b=>b.classList.toggle('ghost',+b.dataset.f!==fac));
+fd.querySelectorAll('button').forEach(b=>b.classList.toggle('ghost',!sel.has(+b.dataset.i)));
+const need=Math.round(m*fac),have=[...sel].reduce((s,i)=>s+F[i][1],0);const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+const mx=Math.max(need,have,60)*1.15,x=v=>20+v/mx*(W-40);let s='<g font-family="Atkinson Hyperlegible,sans-serif" font-size="13">';let cx=0;
+const cols=['#8ab4d8','#6f9cc4','#a9c8e4','#5b88b0'];let k=0;
+for(const i of sel){const g=F[i][1];s+=`<rect x="${x(cx)}" y="30" width="${x(cx+g)-x(cx)}" height="40" fill="${cols[k++%4]}" stroke="#0e1318"/>`;cx+=g}
+s+=`<line x1="${x(need)}" y1="18" x2="${x(need)}" y2="82" stroke="#f2c14e" stroke-width="3"/><text x="${x(need)}" y="14" fill="#f2c14e" text-anchor="middle">Bedarf ${need} g</text>`;
+s+=`<text x="${x(have)}" y="100" fill="#e6ebf0" text-anchor="middle">gewählt ${have} g</text></g>`;sv.innerHTML=s;
+pv.textContent=have>=need?`Der gewählte Tag liefert ${have} g Protein und deckt den geschätzten Bedarf von ${need} g.`:`Es fehlen noch ${need-have} g bis zum geschätzten Bedarf von ${need} g.`}
+new ResizeObserver(draw).observe(sv);draw();
+}</script>
+</body>
+</html>

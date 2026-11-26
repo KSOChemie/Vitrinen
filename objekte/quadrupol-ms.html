@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadrupol-Massenspektrometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#4fd1b5;--acc2:#f2c14e}
+.cv{position:relative;aspect-ratio:16/9}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;background:#0a0f13}
+.det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.det div{background:#0a0f13;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.det div.on{border-color:var(--c)}
+.det b{display:block;color:var(--c);font-size:15px}
+.cross{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:480px){.cross{grid-template-columns:minmax(0,1fr)}.cross svg{max-width:190px;margin:auto}}
+.scroll svg{display:block;min-width:520px;width:100%}
+.ms{position:relative;height:200px}
+.ms svg{position:absolute;inset:0;width:100%;height:100%}
+.mrm{display:grid;gap:6px}
+.mrm .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center}
+.mrm .row span{font-size:14px;color:var(--mute)}
+.mrm .row div{position:relative;height:64px}
+.mrm svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Analytik</span></div>
+
+<h1>Quadrupol-Massen&shy;spektrometer</h1>
+<p class="lead">Eine Waage für einzelne Moleküle: Sie werden in Ionen verwandelt, im Vakuum nach Masse und Ladung sortiert und einzeln gezählt.</p>
+
+<div class="facts">
+<div><b>Hersteller des Modells</b><span>SCIEX, Toronto (Kanada)</span></div>
+<div><b>Bauart</b><span>Triple-Quadrupol (LC-MS/MS): drei Quadrupole hintereinander</span></div>
+<div><b>Ionisierung</b><span>Elektrospray-Ionisation (ESI) bei Atmosphärendruck</span></div>
+<div><b>Druck im Analysator</b><span>ca. 10<sup>−5</sup> mbar (Hochvakuum)</span></div>
+<div><b>Messgrösse</b><span>m/z: Masse-Ladungs-Verhältnis der Ionen</span></div>
+<div><b>Nachweisgrenze</b><span>bis in den Pikogramm-Bereich (10<sup>−12</sup> g)</span></div>
+</div>
+
+<h2>Wie funktioniert ein Massenspektrometer?</h2>
+<p>Moleküle sind viel zu leicht, um sie einzeln zu wiegen. Ein Massenspektrometer nutzt deshalb einen Umweg: Die Moleküle werden zuerst in <b>Ionen</b> umgewandelt, also elektrisch geladen. Geladene Teilchen lassen sich mit elektrischen und magnetischen Feldern beschleunigen, ablenken und sortieren, und wie stark sie reagieren, hängt von ihrer Masse und ihrer Ladung ab. Jedes Massenspektrometer besteht deshalb aus drei Teilen:</p>
+<ol class="parts">
+<li><b>Ionenquelle:</b> Die Probe wird in die Gasphase gebracht und ionisiert.</li>
+<li><b>Massenanalysator:</b> Die Ionen werden nach ihrem Masse-Ladungs-Verhältnis m/z getrennt. Hier geschieht dies mit Quadrupolen.</li>
+<li><b>Detektor:</b> Die ankommenden Ionen werden gezählt. Weil ein einzelnes Ion nur eine winzige Ladung trägt, wird das Signal millionenfach verstärkt.</li>
+</ol>
+<p>Analysator und Detektor arbeiten im <b>Hochvakuum</b>, denn jeder Zusammenstoss mit einem Gas-Molekül würde ein Ion von seiner Bahn ablenken. Das Ergebnis ist ein <b>Massenspektrum</b>: Auf der x-Achse ist m/z aufgetragen, auf der y-Achse die Häufigkeit (Intensität) der Ionen.</p>
+
+<figure class="fig">
+<div class="ms"><svg id="spec" aria-label="Massenspektrum von Koffein"></svg></div>
+<figcaption>Vereinfachtes ESI-Massenspektrum von Koffein (C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>, M = 194.08 u). Das stärkste Signal stammt vom protonierten Molekül [M+H]<sup>+</sup>. Das kleine Signal eine Einheit daneben stammt von Molekülen mit einem <sup>13</sup>C-Atom (natürlicher Anteil 1.1 % pro C-Atom). Häufig tritt auch ein Natrium-Addukt [M+Na]<sup>+</sup> auf.</figcaption>
+</figure>
+
+<h2>Was bedeutet m/z?</h2>
+<p><b>m</b> ist die Masse des Ions in der atomaren Masseneinheit u (1 u = 1/12 der Masse eines <sup>12</sup>C-Atoms = 1.661·10<sup>−27</sup> kg). <b>z</b> ist die Ladungszahl, also die Anzahl Elementarladungen, die das Ion trägt. Ein Massenspektrometer misst nie die Masse allein, sondern immer das Verhältnis beider Grössen: Ein einfach geladenes Ion der Masse 500 u und ein doppelt geladenes Ion der Masse 1000 u landen beide bei m/z = 500.</p>
+<p>Was zunächst wie ein Nachteil aussieht, ist bei der Elektrospray-Ionisation ein grosser Vorteil: Grosse Biomoleküle nehmen viele Protonen auf. Ein Protein der Masse 20 000 u mit 20 zusätzlichen Protonen erscheint bei m/z = (20 000 + 20 · 1.007) / 20 ≈ 1001. So können auch riesige Moleküle mit einem Gerät gemessen werden, dessen Messbereich nur bis zu einigen Tausend m/z reicht.</p>
+
+<h2>Unser Modell: von links nach rechts</h2>
+<p>In der Vitrine liegt der aufgeschnittene Ionenpfad eines Triple-Quadrupol-Geräts. Vom Eintritt bis zum Detektor legen die Ionen mehrere Dezimeter zurück, und das in wenigen Millisekunden.</p>
+<figure class="fig">
+<div class="scroll">
+<svg viewBox="0 0 960 210" aria-label="Schema des Ionenpfads">
+<g font-family="Sora,sans-serif" font-size="15" text-anchor="middle">
+<rect x="10" y="50" width="120" height="110" rx="18" fill="#3a444e" stroke="#9aa7b3"/>
+<g stroke="#0a0f13" stroke-width="5"><path d="M30 70V140M48 70V140M66 70V140"/></g>
+<circle cx="100" cy="128" r="14" fill="#0a0f13" stroke="#e6ebf0" stroke-width="3"/>
+<path d="M95 20 V88" stroke="#c9d3dc" stroke-width="5"/><path d="M95 88 L140 76 L140 100 Z" fill="#5ec8e5" opacity=".35"/>
+<rect x="150" y="62" width="6" height="86" fill="#9aa7b3"/><rect x="164" y="70" width="6" height="70" fill="#9aa7b3"/>
+<rect x="160" y="100" width="20" height="10" fill="#0a0f13"/>
+<g fill="#b7c0c8"><rect x="185" y="80" width="120" height="7" rx="3"/><rect x="185" y="123" width="120" height="7" rx="3"/></g>
+<g fill="#d9a93a"><rect x="322" y="80" width="16" height="9" rx="3"/><rect x="322" y="121" width="16" height="9" rx="3"/><rect x="345" y="78" width="140" height="11" rx="4"/><rect x="345" y="121" width="140" height="11" rx="4"/></g>
+<rect x="505" y="66" width="125" height="78" rx="14" fill="#e9eef2"/><rect x="505" y="66" width="10" height="78" fill="#6aa0d8"/><rect x="620" y="66" width="10" height="78" fill="#6aa0d8"/>
+<g fill="#d9a93a"><rect x="650" y="78" width="140" height="11" rx="4"/><rect x="650" y="121" width="140" height="11" rx="4"/></g>
+<path d="M832 82 L862 100 L862 110 L832 128" fill="none" stroke="#c9d3dc" stroke-width="5" stroke-linejoin="round"/>
+<path d="M862 105 H895 Q925 105 935 140 L940 165" fill="none" stroke="#c9d3dc" stroke-width="11" stroke-linecap="round"/>
+<path d="M140 105 H860" fill="none" stroke="#4fd1b5" stroke-width="2.5" stroke-dasharray="6 6"/>
+<g fill="#4fd1b5"><circle cx="70" cy="30" r="15"/><circle cx="163" cy="30" r="15"/><circle cx="245" cy="30" r="15"/><circle cx="415" cy="30" r="15"/><circle cx="568" cy="30" r="15"/><circle cx="720" cy="30" r="15"/><circle cx="880" cy="30" r="15"/></g>
+<g fill="#0e1318" font-weight="600"><text x="70" y="35">1</text><text x="163" y="35">2</text><text x="245" y="35">3</text><text x="415" y="35">4</text><text x="568" y="35">5</text><text x="720" y="35">6</text><text x="880" y="35">7</text></g>
+<g fill="#9aa7b3" font-family="Atkinson Hyperlegible,sans-serif" font-size="14"><text x="70" y="186">Atmosphärendruck</text><text x="560" y="186">Vakuum (Druck nimmt von links nach rechts ab)</text></g>
+<path d="M150 194 H945" stroke="#2a343e" stroke-width="2"/>
+</g></svg>
+</div>
+<figcaption>Schema des Ionenpfads (nicht massstabsgetreu). Gestrichelt: Weg der Ionen.</figcaption>
+</figure>
+
+<ol class="parts">
+<li><b>Ionenquelle (Edelstahlgehäuse mit Schlitzen und Sichtfenster, ganz links).</b> In diese Kammer wird die Probenlösung eingespritzt, meist direkt aus einem Flüssigchromatographen (HPLC), der die Bestandteile eines Gemischs vorher zeitlich auftrennt. Das Verfahren heisst Elektrospray-Ionisation und wird weiter unten genauer erklärt. Durch das Sichtfenster kann der Sprühkegel beobachtet werden.</li>
+<li><b>Eintritt ins Vakuum.</b> Vor der winzigen Eintrittsöffnung (Orifice) liegt eine Platte, aus der ein Gegenstrom aus reinem Stickstoff strömt («Curtain Gas»). Er hält Lösungsmittel-Tröpfchen und neutrale Teilchen zurück, während die Ionen vom elektrischen Feld hindurchgezogen werden. Dahinter wird der Druck stufenweise durch Vakuumpumpen gesenkt.</li>
+<li><b>Q0, Ionenleiter (silberne Stäbe am Flansch).</b> Ein Quadrupol, an dem nur Wechselspannung anliegt. Er filtert nicht, sondern bündelt die Ionen zu einem feinen Strahl.</li>
+<li><b>Q1, erster Massenfilter (goldene Stäbe, linke Leiterplatte).</b> Hier wird die erste Auswahl getroffen: Nur Ionen eines bestimmten m/z kommen durch. Die kurzen Stäbe davor («Stubbies») glätten den Übergang ins Filterfeld. Die Leiterplatten führen die Spannungen an die Stäbe.</li>
+<li><b>Q2, Kollisionszelle (weisser Zylinder in der Mitte).</b> Die geschlossene Zelle ist mit Stickstoff gefüllt. Die Ionen stossen mit den Gas-Molekülen zusammen und zerbrechen in charakteristische Bruchstücke (Fragmente).</li>
+<li><b>Q3, zweiter Massenfilter (goldene Stäbe, rechte Leiterplatte).</b> Er lässt nur ein bestimmtes Fragment-Ion zum Detektor durch.</li>
+<li><b>Detektor (rechts aussen; als Einzelteil auch vorne unter der Kunststoffhaube).</b> Ein Elektronenvervielfacher mit dem typischen gebogenen Horn verwandelt jedes ankommende Ion in eine messbare Elektronenlawine.</li>
+</ol>
+
+<h2>Die Ionenquelle: Elektrospray</h2>
+<p>Die Probenlösung fliesst durch eine feine Metallkapillare, an der eine Hochspannung von einigen Kilovolt anliegt. An der Spitze wird die Flüssigkeit zu einem spitzen Kegel ausgezogen (Taylor-Kegel), aus dem ein feiner Nebel <b>elektrisch geladener Tröpfchen</b> austritt. Heisser Stickstoff (mehrere hundert °C) strömt seitlich zu und lässt das Lösungsmittel verdampfen. Dabei schrumpfen die Tröpfchen, ihre Ladung bleibt aber erhalten. Wird die Abstossung zwischen den gleichnamigen Ladungen stärker als die Oberflächenspannung (Rayleigh-Grenze), zerplatzt ein Tröpfchen in viele kleinere. Am Ende dieser Kaskade bleiben einzelne Ionen in der Gasphase übrig, zum Beispiel protonierte Moleküle [M+H]<sup>+</sup>.</p>
+<figure class="fig">
+<div class="cv"><canvas id="esi"></canvas></div>
+<figcaption>Modell der Elektrospray-Ionisation: Geladene Tröpfchen verlieren Lösungsmittel, zerplatzen an der Rayleigh-Grenze in kleinere, bis freie Ionen (grün) zur Eintrittsöffnung gezogen werden.</figcaption>
+</figure>
+<p>Die Elektrospray-Ionisation ist eine sehr <b>sanfte</b> Methode: Selbst empfindliche Biomoleküle wie Proteine gelangen unzerstört in die Gasphase. Für diese Entwicklung erhielt John B. Fenn 2002 den Nobelpreis für Chemie.</p>
+
+<h2>Wie filtert ein Quadrupol?</h2>
+<div class="cross">
+<svg viewBox="0 0 160 160" aria-label="Querschnitt: vier Stäbe, gegenüberliegende Stäbe gleich gepolt">
+<g font-family="Sora,sans-serif" font-size="15" text-anchor="middle">
+<circle cx="80" cy="26" r="20" fill="#3a6f8f"/><text x="80" y="31" fill="#fff">−</text>
+<circle cx="80" cy="134" r="20" fill="#3a6f8f"/><text x="80" y="139" fill="#fff">−</text>
+<circle cx="26" cy="80" r="20" fill="#b86a3c"/><text x="26" y="85" fill="#fff">+</text>
+<circle cx="134" cy="80" r="20" fill="#b86a3c"/><text x="134" y="85" fill="#fff">+</text>
+<circle cx="80" cy="80" r="5" fill="#4fd1b5"/>
+<path d="M80 80 H108" stroke="#9aa7b3" stroke-dasharray="3 3"/><text x="96" y="74" fill="#9aa7b3" font-size="12">x</text>
+<path d="M80 80 V52" stroke="#9aa7b3" stroke-dasharray="3 3"/><text x="88" y="62" fill="#9aa7b3" font-size="12">y</text>
+</g></svg>
+<p style="margin:0">Ein Quadrupol besteht aus vier parallelen Metallstäben. <b>Gegenüberliegende Stäbe</b> sind elektrisch verbunden. An einem Paar liegt +U + V·cos(ωt) an, am anderen −U − V·cos(ωt): eine <b>Gleichspannung U</b>, überlagert von einer <b>Wechselspannung V</b> mit einer Frequenz im Megahertz-Bereich. Die Ionen fliegen längs durch den schmalen Kanal zwischen den Stäben.</p>
+</div>
+<p>Weil das Feld millionenfach pro Sekunde umpolt, werden die Ionen quer zur Flugrichtung hin und her gerissen. Ob ein Ion dabei auf einer stabilen, eng pendelnden Bahn bleibt oder sich aufschaukelt und an einen Stab prallt, hängt von seinem m/z ab:</p>
+<p><b>Zwischen den positiven Stäben (x-Richtung)</b> werden positiv geladene Ionen durch die Gleichspannung zur Mitte gedrückt. Leichte Ionen folgen aber der schnellen Wechselspannung so stark, dass sie sich aufschaukeln und an einen Stab prallen. Nur schwerere Ionen bleiben übrig: Diese Richtung wirkt als <i>Hochpass</i>.<br>
+<b>Zwischen den negativen Stäben (y-Richtung)</b> werden die Ionen durch die Gleichspannung nach aussen gezogen. Nur leichte Ionen werden durch die Wechselspannung immer wieder zur Mitte zurückgezwungen, schwere driften ab: Diese Richtung wirkt als <i>Tiefpass</i>.</p>
+<p>Zusammen ergibt sich ein schmaler <b>Bandpass</b>: Nur ein kleiner m/z-Bereich erreicht das Ende des Quadrupols. Werden U und V gemeinsam erhöht (bei konstantem Verhältnis U/V), wandert dieses Fenster durch die Massen, und Schritt für Schritt entsteht ein Massenspektrum.</p>
+
+<figure class="fig">
+<div class="cv"><canvas id="c"></canvas></div>
+<div class="ctrl"><label for="s">Spannung U und V <input id="s" type="range" min="20" max="52" step="1" value="32"></label></div>
+<div class="det" id="det"></div>
+<figcaption>Modell (Seitenansicht, x-Richtung) mit Ionen aus Luft. Die Flugbahnen werden mit den physikalischen Bewegungsgleichungen im Quadrupolfeld berechnet. Ionen auf instabilen Bahnen prallen an die Stäbe. Die Massen liegen hier weit auseinander; echte Geräte trennen auch Ionen, die sich nur um 1 u unterscheiden.</figcaption>
+</figure>
+
+<h2>Drei Quadrupole: Tandem-Massenspektrometrie</h2>
+<p>Mit zwei Massenfiltern und einer Kollisionszelle dazwischen wird das Gerät besonders selektiv. Am Beispiel Koffein:</p>
+<figure class="fig">
+<div class="mrm" id="mrm"></div>
+<figcaption>MRM-Messung (Multiple Reaction Monitoring) von Koffein, vereinfacht. Gemessen wird nur, was beide Filter passiert: ein Ion mit m/z 195, das in ein Fragment mit m/z 138 zerfällt.</figcaption>
+</figure>
+<p>In Q1 wird das protonierte Koffein-Molekül (m/z 195) ausgewählt. In Q2 zerbricht es durch Stösse mit Stickstoff-Molekülen, unter anderem unter Abspaltung von Methylisocyanat (CH<sub>3</sub>NCO, 57 u), zu einem Fragment mit m/z 138. Q3 lässt nur dieses Fragment durch. Andere Stoffe in der Probe, die zufällig ebenfalls bei m/z 195 auftreten, zerfallen in der Regel in andere Bruchstücke und werden deshalb nicht mitgezählt. Diese doppelte Filterung macht Triple-Quadrupol-Geräte zum Standardwerkzeug für <b>Dopingkontrollen</b>, das <b>Neugeborenen-Screening</b> auf Stoffwechselkrankheiten, die Bestimmung von <b>Medikamentenspiegeln</b> im Blut und den Nachweis von <b>Pestizidrückständen</b> in Lebensmitteln.</p>
+
+<h2>Der Detektor: ein Elektronenvervielfacher</h2>
+<p>Ein einzelnes Ion trägt nur eine Ladung von 1.6·10<sup>−19</sup> C, viel zu wenig für eine direkte Messung. Am Ende des Ionenpfads lenkt deshalb eine Elektrode (Deflektor) die Ionen seitlich aus dem Strahl in den Eingang eines <b>Kanal-Elektronenvervielfachers</b> (engl. Channel Electron Multiplier, CEM). Durch diesen seitlichen Versatz erreichen neutrale Teilchen und Licht, die geradeaus weiterfliegen, den Detektor nicht. Das verringert das Rauschen.</p>
+<p>Das <b>Horn</b> ist ein Trichter aus einem speziellen Bleiglas, dessen Innenfläche halbleitend beschichtet ist. Zwischen dem weiten Eingang und dem engen Ende liegt eine Spannung von einigen Kilovolt. Trifft ein Ion mit hoher Energie auf die Innenwand, schlägt es mehrere <b>Sekundärelektronen</b> heraus. Diese werden im Feld weiter in den Kanal hinein beschleunigt, treffen erneut auf die Wand und lösen jeweils wieder mehrere Elektronen aus. So entsteht eine <b>Elektronenlawine</b>: Am Ende kommen pro Ion rund 10<sup>6</sup> bis 10<sup>8</sup> Elektronen an, ein messbarer Stromimpuls, der elektronisch gezählt wird. Der weite Trichter fängt möglichst alle Ionen ein. Die Krümmung des Kanals verhindert, dass positiv geladene Ionen, die im Kanal aus Restgas entstehen, zurück zum Eingang beschleunigt werden und Störsignale auslösen.</p>
+<figure class="fig">
+<div class="cv"><canvas id="cem"></canvas></div>
+<figcaption>Modell der Elektronenlawine: Ein Ion (grün) trifft auf die Wand des Horns. Bei jedem weiteren Aufprall vervielfacht sich die Zahl der Elektronen (gelb).</figcaption>
+</figure>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Warum braucht ein Massenspektrometer Hochvakuum?</summary><p>Die Ionen müssen ohne Zusammenstösse durch das Gerät fliegen. Bei Normaldruck legt ein Teilchen zwischen zwei Stössen nur rund 0.07 µm zurück, bei 10<sup>−5</sup> mbar dagegen mehrere Meter. Einzige Ausnahme ist die Kollisionszelle, in der Stösse gerade erwünscht sind.</p></details>
+<details><summary>Ein doppelt geladenes Ion hat die Masse 56 u. Wo erscheint es im Spektrum?</summary><p>Bei m/z = 56/2 = 28, also an derselben Stelle wie N<sub>2</sub><sup>+</sup>. Ein Quadrupol unterscheidet nur nach dem Verhältnis von Masse zu Ladung.</p></details>
+<details><summary>Bromthymolblau zeigt im Spektrum (negativ geladene Ionen, [M−H]<sup>−</sup>) drei Signale bei m/z 621, 623 und 625 im Verhältnis 1 : 2 : 1. Warum?</summary><p>Das Molekül enthält zwei Brom-Atome. Natürliches Brom besteht fast je zur Hälfte aus den Isotopen <sup>79</sup>Br und <sup>81</sup>Br. Möglich sind die Kombinationen 79/79, 79/81, 81/79 und 81/81. Die mittlere Masse kommt auf zwei Arten zustande und ist deshalb doppelt so häufig. Solche Isotopenmuster verraten, wie viele Brom- oder Chlor-Atome ein Molekül enthält.</p></details>
+<details><summary>Was passiert, wenn an einem Quadrupol nur Wechselspannung anliegt?</summary><p>Dann fehlt der Tiefpass: Alle Ionen oberhalb einer bestimmten Masse kommen durch. So arbeiten Q0 und die Kollisionszelle Q2: Sie leiten die Ionen weiter, ohne zu filtern.</p></details>
+</section>
+
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul>
+<li><a href="https://de.wikipedia.org/wiki/Massenspektrometrie">Massenspektrometrie – Wikipedia</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Quadrupol-Massenspektrometer">Quadrupol-Massenspektrometer – Wikipedia</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Elektrospray-Ionisation">Elektrospray-Ionisation – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Electron_multiplier">Electron multiplier – Wikipedia (englisch)</a></li>
+<li><a href="https://sciex.com/Documents/tech%20notes/technology/QTRAP-Scan-Modes.pdf">SCIEX: Scan-Modi von Triple-Quadrupol-Systemen (englisch, PDF)</a></li>
+<li><a href="https://www.nobelprize.org/prizes/chemistry/2002/fenn/facts/">John B. Fenn – Nobelpreis Chemie 2002</a></li>
+<li><a href="https://www.nobelprize.org/prizes/physics/1989/paul/facts/">Wolfgang Paul – Nobelpreis Physik 1989 (Erfinder des Quadrupols)</a></li>
+<li><a href="https://doi.org/10.1126/science.2675315">Fenn et al. (1989): Electrospray ionization for mass spectrometry of large biomolecules, Science</a></li><li><a href="https://en.wikipedia.org/wiki/Taylor_cone">Taylor-Kegel – Wikipedia (englisch: Taylor cone)</a></li><li><a href="https://en.wikipedia.org/wiki/Electrospray#Rayleigh_limit">Rayleigh-Grenze – Wikipedia (englisch: Rayleigh limit)</a></li><li><a href="https://de.wikipedia.org/wiki/Tandem-Massenspektrometrie">Tandem-Massenspektrometrie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Neugeborenen-Screening">Neugeborenen-Screening – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Mittlere_freie_Wegl%C3%A4nge">Mittlere freie Weglänge – Wikipedia</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+<script>{
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT='13px "Atkinson Hyperlegible",sans-serif';
+function setup(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,r.width,r.height]}
+
+/* Massenspektrum Koffein */
+const spec=document.getElementById('spec');
+function drawSpec(){const W=spec.clientWidth,H=spec.clientHeight,L=40,R=12,T=14,B=40;
+const x=m=>L+(m-150)/(230-150)*(W-L-R),y=v=>T+(1-v/100)*(H-T-B);
+const P=[[195.1,100,'[M+H]⁺ 195.1'],[196.1,10,''],[217.1,18,'[M+Na]⁺ 217.1']];
+let s=`<g font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#9aa7b3"><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#2a343e"/>`;
+for(const m of [160,180,200,220])s+=`<text x="${x(m)}" y="${H-B+18}" text-anchor="middle">${m}</text>`;
+s+=`<text x="${(L+W-R)/2}" y="${H-3}" text-anchor="middle">m/z</text><text x="12" y="${T}" transform="rotate(-90 12 ${T})" text-anchor="end">Intensität</text>`;
+for(const[m,v,l]of P){s+=`<rect x="${x(m)-2}" y="${y(v)}" width="4" height="${H-B-y(v)}" fill="#4fd1b5"/>`;if(l)s+=`<text x="${x(m)+(m>210?-6:8)}" y="${y(v)+12}" text-anchor="${m>210?'end':'start'}" fill="#e6ebf0">${l}</text>`}
+spec.innerHTML=s+'</g>'}
+new ResizeObserver(drawSpec).observe(spec);
+
+/* MRM */
+const mrm=document.getElementById('mrm');
+const ST=[['Ionen aus der Probe',[[152,40],[163,25],[181,55],[195,100],[203,30],[217,18],[226,45]],'#9aa7b3'],['nach Q1 (m/z 195)',[[195,100]],'#4fd1b5'],['nach Q2 (Fragmente)',[[110,25],[138,100],[195,35]],'#f2c14e'],['nach Q3 (m/z 138)',[[138,100]],'#f0884a']];
+mrm.innerHTML=ST.map((s,i)=>`<div class="row"><span>${s[0]}</span><div><svg id="m${i}"></svg></div></div>`).join('');
+function drawMrm(){ST.forEach((st,i)=>{const sv=document.getElementById('m'+i),W=sv.clientWidth,H=sv.clientHeight,x=m=>8+(m-100)/(240-100)*(W-16);
+let s=`<g font-family="Atkinson Hyperlegible,sans-serif" font-size="11" fill="#9aa7b3"><line x1="4" y1="${H-14}" x2="${W-4}" y2="${H-14}" stroke="#2a343e"/>`;
+for(const[m,v]of st[1]){const h=(H-26)*v/100;s+=`<rect x="${x(m)-2}" y="${H-14-h}" width="4" height="${h}" fill="${st[2]}"/>`;if(v>=90||i>0)s+=`<text x="${x(m)}" y="${H-2}" text-anchor="middle">${m}</text>`}
+sv.innerHTML=s+'</g>'})}
+new ResizeObserver(drawMrm).observe(mrm);
+
+/* Elektrospray */
+const esi=document.getElementById('esi');let E,EW,EH,drops=[],et=0;
+function esiSize(){[E,EW,EH]=setup(esi);drops=[]}
+function esiStep(){
+if(et++%22===0)drops.push({x:EW*.17,y:EH*.5+(Math.random()-.5)*4,vx:1+Math.random()*.4,vy:(Math.random()-.5)*1.2,r:EH*.05,r0:EH*.05,g:0});
+const out=[];
+for(const d of drops){d.x+=d.vx*EW/700;d.y+=d.vy*EW/700;
+if(d.g<3){d.r*=.99;d.vy*=.985;if(d.r<d.r0*.62){const n=2;for(let k=0;k<n;k++){const r0=d.r*.72;out.push({x:d.x,y:d.y,vx:d.vx*(.95+Math.random()*.2),vy:d.vy+(k?1:-1)*(.5+Math.random()*.4),r:r0,r0,g:d.g+1})}continue}}
+else{d.vy+=(EH*.5-d.y)*.003;d.vy*=.97;d.vx=Math.min(d.vx+.04,3)}
+if(d.x<EW*.94&&d.y>0&&d.y<EH)out.push(d)}
+drops=out;
+E.fillStyle='#0a0f13';E.fillRect(0,0,EW,EH);
+E.fillStyle='#c9d3dc';E.fillRect(0,EH*.47,EW*.15,EH*.06);
+E.fillStyle='rgba(94,200,229,.35)';E.beginPath();E.moveTo(EW*.15,EH*.47);E.lineTo(EW*.178,EH*.5);E.lineTo(EW*.15,EH*.53);E.fill();
+E.strokeStyle='rgba(240,136,74,.55)';E.lineWidth=2;for(let k=0;k<3;k++){E.beginPath();const x0=EW*(.3+k*.13);for(let y=0;y<EH*.3;y+=4)E.lineTo(x0+Math.sin((y+et*2)/10)*5,y);E.stroke()}
+E.fillStyle='#9aa7b3';E.fillRect(EW*.94,0,EW*.02,EH*.46);E.fillRect(EW*.94,EH*.54,EW*.02,EH*.46);
+for(const d of drops){if(d.g<3){E.beginPath();E.arc(d.x,d.y,d.r,0,7);E.fillStyle='rgba(94,200,229,.5)';E.fill();E.strokeStyle='rgba(94,200,229,.9)';E.lineWidth=1;E.stroke();if(d.r>7){E.fillStyle='#fff';E.font=`${Math.min(13,d.r)}px sans-serif`;E.textAlign='center';E.textBaseline='middle';E.fillText('+',d.x,d.y)}}else{E.beginPath();E.arc(d.x,d.y,3,0,7);E.fillStyle='#4fd1b5';E.fill()}}
+E.font=FONT;E.fillStyle='#9aa7b3';E.textBaseline='alphabetic';E.textAlign='left';E.fillText('Kapillare (+ kV)',6,EH*.42);E.fillText('heisser Stickstoff',EW*.6,EH*.14);E.textAlign='right';E.fillText('Eintritt',EW*.93,EH*.42);E.textAlign='center';E.fillText('Tröpfchen schrumpfen und zerplatzen',EW*.5,EH*.93);
+}
+new ResizeObserver(esiSize).observe(esi);
+
+/* Quadrupol */
+const cv=document.getElementById('c'),sl=document.getElementById('s'),det=document.getElementById('det');
+const SP=[{m:28,n:'N₂⁺',c:'#5ec8e5'},{m:32,n:'O₂⁺',c:'#f2c14e'},{m:44,n:'CO₂⁺',c:'#f0884a'}];
+const LAM=0.30,L=40*Math.PI,H0=0.01;
+let Q,W,H,ions=[],sparks=[],cnt=[0,0,0],tick=0;
+det.innerHTML=SP.map((s,i)=>`<div id="d${i}" style="--c:${s.c}"><b>${s.n}</b>m/z ${s.m} · <span id="n${i}">0</span></div>`).join('');
+function qSize(){[Q,W,H]=setup(cv);ions=[]}
+function spawn(){const k=Math.floor(Math.random()*3);ions.push({k,t:0,ph:Math.random()*Math.PI,x:(Math.random()-.5)*.2,dx:(Math.random()-.5)*.08,y:(Math.random()-.5)*.2,dy:(Math.random()-.5)*.08,tr:[]})}
+function adv(o,dt){const q=0.67*sl.value/SP[o.k].m,a=LAM*q;for(let s=0;s<dt;s+=H0){const c=Math.cos(2*(o.t+o.ph));o.dx+=-(a-2*q*c)*o.x*H0;o.x+=o.dx*H0;o.dy+=-(-a+2*q*c)*o.y*H0;o.y+=o.dy*H0;o.t+=H0;if(Math.abs(o.x)>1||Math.abs(o.y)>1)return false}return true}
+const X0=()=>W*.06,X1=()=>W*.9,MID=()=>H/2,R=()=>H*.32;
+const px=o=>[X0()+(X1()-X0())*o.t/L,MID()-Math.max(-1.05,Math.min(1.05,o.x))*R()];
+function qStep(){
+if(tick++%14===0)spawn();
+ions=ions.filter(o=>{const ok=adv(o,L/170);const p=px(o);o.tr.push(p);if(o.tr.length>200)o.tr.shift();
+if(!ok){sparks.push({x:p[0],y:Math.abs(o.x)>1?MID()-Math.sign(o.x)*R():p[1],c:SP[o.k].c,a:1});return false}
+if(o.t>=L){cnt[o.k]++;document.getElementById('n'+o.k).textContent=cnt[o.k];const d=document.getElementById('d'+o.k);d.classList.add('on');setTimeout(()=>d.classList.remove('on'),300);return false}
+return true});
+Q.fillStyle='#0a0f13';Q.fillRect(0,0,W,H);
+Q.fillStyle='#d9a93a';Q.fillRect(X0(),MID()-R()-12,X1()-X0(),10);Q.fillRect(X0(),MID()+R()+2,X1()-X0(),10);
+Q.fillStyle='#2a343e';Q.fillRect(X1()+6,MID()-R()*.5,W*.04,R());
+Q.font=FONT;Q.fillStyle='#9aa7b3';Q.textAlign='left';Q.fillText('Ionen',4,MID()+R()+30);Q.textAlign='right';Q.fillText('Detektor',W-4,MID()+R()+30);
+for(const o of ions){Q.strokeStyle=SP[o.k].c;Q.globalAlpha=.55;Q.lineWidth=1.5;Q.beginPath();o.tr.forEach((p,i)=>i?Q.lineTo(p[0],p[1]):Q.moveTo(p[0],p[1]));Q.stroke();Q.globalAlpha=1;const p=px(o);Q.beginPath();Q.arc(p[0],p[1],4,0,7);Q.fillStyle=SP[o.k].c;Q.fill()}
+for(const s of sparks){Q.globalAlpha=Math.max(0,s.a);Q.beginPath();Q.arc(s.x,s.y,10*(1.4-s.a),0,7);Q.strokeStyle=s.c;Q.lineWidth=2;Q.stroke();s.a-=.04}
+Q.globalAlpha=1;sparks=sparks.filter(s=>s.a>0);
+}
+sl.addEventListener('input',()=>{cnt=[0,0,0];SP.forEach((s,i)=>document.getElementById('n'+i).textContent=0);ions=[]});
+new ResizeObserver(qSize).observe(cv);
+
+/* Elektronenvervielfacher */
+const cem=document.getElementById('cem');let C,CW,CH,cs=0,ct=0;
+const NB=16,GAIN=2.4;
+function cSize(){[C,CW,CH]=setup(cem)}
+function bez(t){const P=[[.24,.36],[.55,.33],[.8,.38],[.82,.86]],u=1-t;let x=0,y=0;const b=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];for(let i=0;i<4;i++){x+=b[i]*P[i][0];y+=b[i]*P[i][1]}return[x*CW,y*CH]}
+function nrm(t){const a=bez(Math.max(0,t-.01)),b=bez(Math.min(1,t+.01));const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l]}
+const wid=t=>CH*(.035+.2*Math.max(0,1-t/.3)**2);
+function wall(t,s,k){const c=bez(t),n=nrm(t),w=wid(t)*s*(k||1);return[c[0]+n[0]*w,c[1]+n[1]*w]}
+function cStep(){
+ct++;const per=34,stage=Math.floor(ct/per),f=(ct%per)/per;
+if(stage>NB+4)ct=0;
+C.fillStyle='#0a0f13';C.fillRect(0,0,CW,CH);
+C.beginPath();for(let t=0;t<=1.001;t+=.01){const p=wall(t,1,1.35);t?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1])}for(let t=1;t>=-.001;t-=.01){const p=wall(t,-1,1.35);C.lineTo(p[0],p[1])}C.closePath();C.fillStyle='#3a444e';C.fill();
+C.beginPath();for(let t=0;t<=1.001;t+=.01){const p=wall(t,1);t?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1])}for(let t=1;t>=-.001;t-=.01){const p=wall(t,-1);C.lineTo(p[0],p[1])}C.closePath();C.fillStyle='#0a0f13';C.fill();C.strokeStyle='#c9d3dc';C.lineWidth=1.5;for(const sg of [1,-1]){C.beginPath();for(let t=0;t<=1.001;t+=.01){const p=wall(t,sg);t?C.lineTo(p[0],p[1]):C.moveTo(p[0],p[1])}C.stroke()}
+const e=bez(1);C.fillStyle='#4fd1b5';C.fillRect(e[0]-CW*.05,e[1]+4,CW*.1,6);
+const tb=k=>.07+k*(.9/NB),sd=k=>k%2?-1:1,W8=(k)=>wall(tb(k),sd(k),.85);
+let num=0;
+if(stage===0){const c0=bez(0),a=[CW*.02,c0[1]],b=W8(0);C.beginPath();C.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,5,0,7);C.fillStyle='#4fd1b5';C.fill()}
+else if(stage<=NB){const k=stage-1;num=Math.pow(GAIN,k+1);const a=W8(k),b=k+1<NB?W8(k+1):[e[0],e[1]];const n=Math.min(60,Math.ceil(num)),w=wid(tb(k))*1.1;
+C.fillStyle='#f2c14e';for(let i=0;i<n;i++){const j=((i*37)%n)/n-.5,jj=((i*53)%n)/n-.5;C.beginPath();C.arc(a[0]+(b[0]-a[0])*f+j*w,a[1]+(b[1]-a[1])*f+jj*w,2,0,7);C.fill()}}
+else num=Math.pow(GAIN,NB);
+C.font=FONT;C.fillStyle='#9aa7b3';C.textBaseline='alphabetic';C.textAlign='left';C.fillText('Ion',CW*.02,bez(0)[1]-10);C.fillText('Horn (Eingang)',CW*.17,CH*.7);C.textAlign='right';C.fillText('Signal',e[0]-CW*.06,e[1]+10);
+if(num){const ex=Math.floor(Math.log10(num)),m=(num/10**ex).toFixed(1);C.textAlign='left';C.font='600 12px Sora,sans-serif';const we=C.measureText(String(ex)).width;C.font='600 18px Sora,sans-serif';const base=ex>=3?'Elektronen: '+m+'·10':'Elektronen: '+Math.round(num);const wb=C.measureText(base).width;const x0=CW-12-wb-(ex>=3?we:0);C.fillStyle='#f2c14e';C.fillText(base,x0,CH*.14);if(ex>=3){C.font='600 12px Sora,sans-serif';C.fillText(String(ex),x0+wb+1,CH*.14-9)}}
+}
+new ResizeObserver(cSize).observe(cem);
+
+function loop(){esiStep();qStep();cStep();if(!red)requestAnimationFrame(loop)}
+esiSize();qSize();cSize();drawSpec();drawMrm();
+if(red){for(let i=0;i<300;i++){esiStep();qStep()}ct=NB*40+20;cStep()}else loop();
+}</script>
+</body>
+</html>

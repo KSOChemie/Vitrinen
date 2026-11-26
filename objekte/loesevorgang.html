@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lösevorgang von Salzen in Wasser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#5ec8e5;--acc2:#f2c14e}.sim{position:relative;aspect-ratio:16/10}.sim canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Grundkonzepte</span></div>
+<h1>Lösevorgang von Salzen in Wasser</h1>
+<p class="lead">Kochsalz verschwindet im Wasser, aber es ist nicht weg: Wasser-Moleküle lösen die Ionen einzeln aus dem Kristallgitter und umhüllen sie.</p>
+<div class="facts"><div><b>Beispiel</b><span>Natriumchlorid (Kochsalz), NaCl</span></div><div><b>Löslichkeit von NaCl</b><span>ca. 36 g pro 100 g Wasser (20 °C)</span></div><div><b>Gitterenergie von NaCl</b><span>ca. 787 kJ/mol</span></div><div><b>Hydratationsenthalpie Na<sup>+</sup> + Cl<sup>−</sup></b><span>ca. −784 kJ/mol</span></div><div><b>Lösungsenthalpie von NaCl</b><span>ca. +4 kJ/mol (fast null)</span></div></div>
+<h2>Was ist zu sehen?</h2>
+<p>Das Modell in der Vitrine zeigt einen Ausschnitt aus einem Natriumchlorid-Kristall mit Wasser-Molekülen, die sich an die Ionen anlagern. Natriumchlorid ist aus Natrium-Ionen (Na<sup>+</sup>) und Chlorid-Ionen (Cl<sup>−</sup>) aufgebaut. Im Kristall ist jedes Ion von sechs entgegengesetzt geladenen Ionen umgeben, und die starken elektrostatischen Anziehungskräfte halten das <b>Ionengitter</b> zusammen.</p>
+<figure class="fig"><div id="kr"></div><figcaption>Ausschnitt aus dem Natriumchlorid-Gitter (eine Elementarzelle, gestrichelt). Zum Drehen mit Finger oder Maus ziehen.</figcaption></figure>
+
+<h2>Wasser: ein Dipol</h2>
+<p>Im Wasser-Molekül zieht das Sauerstoff-Atom die Bindungselektronen stärker an als die Wasserstoff-Atome (ΔEN = 1.2). Weil das Molekül gewinkelt gebaut ist, fallen die Ladungsschwerpunkte nicht zusammen: Das Sauerstoff-Atom trägt eine negative, die beiden Wasserstoff-Atome tragen eine positive Teilladung. Das Wasser-Molekül ist ein <b>Dipol</b>.</p>
+
+<h2>Der Lösevorgang Schritt für Schritt</h2>
+<ol class="parts">
+<li><b>Anlagerung:</b> Wasser-Moleküle lagern sich an die Ionen an der Kristalloberfläche an, und zwar richtig orientiert: mit dem negativ geladenen Sauerstoff-Atom zum Natrium-Ion, mit den positiv geladenen Wasserstoff-Atomen zum Chlorid-Ion.</li>
+<li><b>Herauslösen:</b> Besonders leicht werden Ionen an Ecken und Kanten herausgelöst, weil sie dort weniger Nachbarn im Gitter haben. Die Anziehung durch die Wasser-Moleküle (Ion-Dipol-Wechselwirkung) überwindet die Bindung an das Gitter.</li>
+<li><b>Hydratation:</b> In der Lösung ist jedes Ion von einer <b>Hydrathülle</b> aus Wasser-Molekülen umgeben. Ein Natrium-Ion trägt etwa sechs Wasser-Moleküle in der innersten Schicht. Die Hydrathülle schirmt die Ladungen ab und verhindert, dass sich die Ionen gleich wieder zusammenlagern.</li>
+</ol>
+<div class="eq">NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</div>
+<p class="note">«aq» (von lateinisch <i>aqua</i>) bedeutet: von Wasser-Molekülen umhüllt.</p>
+<figure class="fig"><div class="sim"><canvas id="sim"></canvas></div><div class="ctrl"><button id="re">Neu starten</button></div>
+<figcaption>Vereinfachtes 2D-Modell. Orange: Natrium-Ionen, grün: Chlorid-Ionen, rot-weiss: Wasser-Moleküle (rot: O-Atom, weiss: H-Atome). Die Ionen an Ecken werden zuerst herausgelöst und wandern mit ihrer Hydrathülle in die Lösung.</figcaption></figure>
+
+<h2>Energie: ein knappes Rennen</h2>
+<p>Um ein Mol Natriumchlorid in einzelne, freie Ionen zu zerlegen, muss die <b>Gitterenergie</b> von rund 787 kJ aufgewendet werden. Bei der Bildung der Hydrathüllen wird dagegen Energie frei, die <b>Hydratationsenthalpie</b>, zusammen rund 784 kJ. Die beiden Beträge sind fast gleich gross. Unter dem Strich bleibt eine Lösungsenthalpie von nur etwa +4 kJ/mol: Beim Lösen von Kochsalz wird das Wasser kaum merklich kälter.</p>
+<figure class="fig"><svg viewBox="0 0 420 260" style="width:100%;height:auto" aria-label="Energiediagramm Lösevorgang">
+<g font-family="Atkinson Hyperlegible,sans-serif" font-size="14" fill="#c9d3dc">
+<line x1="40" y1="20" x2="40" y2="240" stroke="#2a343e"/><text x="30" y="16" text-anchor="middle" fill="#9aa7b3" font-size="12">Energie</text>
+<line x1="60" y1="210" x2="170" y2="210" stroke="#e6ebf0" stroke-width="3"/><text x="115" y="232" text-anchor="middle">NaCl(s)</text>
+<line x1="160" y1="40" x2="300" y2="40" stroke="#e6ebf0" stroke-width="3"/><text x="230" y="30" text-anchor="middle">Na⁺(g) + Cl⁻(g)</text>
+<line x1="290" y1="204" x2="400" y2="204" stroke="#e6ebf0" stroke-width="3"/><text x="345" y="232" text-anchor="middle">Na⁺(aq) + Cl⁻(aq)</text>
+<path d="M120 205 V48" stroke="#f0884a" stroke-width="3" marker-end="url(#m1)"/><text x="128" y="130" fill="#f0884a">+787 kJ/mol</text><text x="128" y="148" fill="#9aa7b3" font-size="12">Gitter aufbrechen</text>
+<path d="M340 45 V197" stroke="#5ec8e5" stroke-width="3" marker-end="url(#m2)"/><text x="332" y="110" text-anchor="end" fill="#5ec8e5">−784 kJ/mol</text><text x="332" y="128" text-anchor="end" fill="#9aa7b3" font-size="12">Hydratation</text>
+<text x="230" y="250" text-anchor="middle" fill="#f2c14e" font-size="13">Lösungsenthalpie ≈ +4 kJ/mol</text>
+</g><defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0884a"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5ec8e5"/></marker></defs></svg>
+<figcaption>Energiediagramm (nicht massstabsgetreu bei der kleinen Differenz).</figcaption></figure>
+<p>Warum löst sich Kochsalz trotzdem freiwillig? Neben der Energie spielt die <b>Entropie</b> eine Rolle, ein Mass für die Anzahl möglicher Anordnungen der Teilchen. Im Kristall sitzen die Ionen auf festen Plätzen, in der Lösung können sie sich frei verteilen. Diese Zunahme an «Unordnung» begünstigt den Lösevorgang. Je nach Salz überwiegt beim Lösen die Gitterenergie (die Lösung kühlt ab, wie beim <a href="kuehlpack.html">Kühlpack</a>) oder die Hydratationsenthalpie (die Lösung erwärmt sich, wie bei Calciumchlorid).</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Warum löst sich Kochsalz nicht in Benzin?</summary><p>Benzin besteht aus unpolaren Molekülen. Sie können die Ionen nicht durch Ion-Dipol-Wechselwirkungen umhüllen, und es wird keine Hydratationsenthalpie frei, die die Gitterenergie ausgleichen könnte.</p></details>
+<details><summary>Warum leitet Salzwasser den elektrischen Strom, festes Salz aber nicht?</summary><p>In der Lösung sind die Ionen frei beweglich und können Ladung transportieren. Im Kristall sitzen sie auf festen Gitterplätzen.</p></details>
+<details><summary>Warum löst sich Zucker in Wasser, obwohl er aus Molekülen und nicht aus Ionen besteht?</summary><p>Zucker-Moleküle tragen viele OH-Gruppen. Sie bilden Wasserstoffbrücken zu den Wasser-Molekülen und werden auf ähnliche Weise von einer Hydrathülle umgeben.</p></details>
+</section>
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul><li><a href="https://de.wikipedia.org/wiki/L%C3%B6sung_(Chemie)">Lösung (Chemie) – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Hydratation">Hydratation – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Gitterenergie">Gitterenergie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Natriumchlorid">Natriumchlorid – Wikipedia</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-chloride">Natriumchlorid – PubChem (englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Hydratationsenthalpie">Hydratationsenthalpie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/L%C3%B6sungsenthalpie">Lösungsenthalpie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Dipol_(Physik)">Dipol (Physik) – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Elektronegativit%C3%A4t">Elektronegativität – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Entropie">Entropie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Natriumchlorid-Struktur">Natriumchlorid-Struktur – Wikipedia</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+<script src="../kristall.js"></script>
+<script>{
+Kristall(document.getElementById('kr'),{atoms:[["Na", 0.0, 0.0, 0.0], ["Na", 0.0, 2.82, 2.82], ["Na", 2.82, 0.0, 2.82], ["Na", 2.82, 2.82, 0.0], ["Cl", 2.82, 0.0, 0.0], ["Cl", 2.82, 2.82, 2.82], ["Cl", 0.0, 0.0, 2.82], ["Cl", 0.0, 2.82, 0.0], ["Na", 0.0, 0.0, 5.64], ["Na", 2.82, 2.82, 5.64], ["Cl", 2.82, 0.0, 5.64], ["Cl", 0.0, 2.82, 5.64], ["Na", 0.0, 5.64, 0.0], ["Na", 2.82, 5.64, 2.82], ["Cl", 2.82, 5.64, 0.0], ["Cl", 0.0, 5.64, 2.82], ["Na", 0.0, 5.64, 5.64], ["Cl", 2.82, 5.64, 5.64], ["Na", 5.64, 0.0, 0.0], ["Na", 5.64, 2.82, 2.82], ["Cl", 5.64, 0.0, 2.82], ["Cl", 5.64, 2.82, 0.0], ["Na", 5.64, 0.0, 5.64], ["Cl", 5.64, 2.82, 5.64], ["Na", 5.64, 5.64, 0.0], ["Cl", 5.64, 5.64, 2.82], ["Na", 5.64, 5.64, 5.64]],bonds:[[0, 4, "i"], [0, 6, "i"], [0, 7, "i"], [1, 5, "i"], [1, 6, "i"], [1, 7, "i"], [1, 11, "i"], [1, 15, "i"], [2, 4, "i"], [2, 5, "i"], [2, 6, "i"], [2, 10, "i"], [2, 20, "i"], [3, 4, "i"], [3, 5, "i"], [3, 7, "i"], [3, 14, "i"], [3, 21, "i"], [4, 18, "i"], [5, 9, "i"], [5, 13, "i"], [5, 19, "i"], [6, 8, "i"], [7, 12, "i"], [8, 10, "i"], [8, 11, "i"], [9, 10, "i"], [9, 11, "i"], [9, 17, "i"], [9, 23, "i"], [10, 22, "i"], [11, 16, "i"], [12, 14, "i"], [12, 15, "i"], [13, 14, "i"], [13, 15, "i"], [13, 17, "i"], [13, 25, "i"], [14, 24, "i"], [15, 16, "i"], [16, 17, "i"], [17, 26, "i"], [18, 20, "i"], [18, 21, "i"], [19, 20, "i"], [19, 21, "i"], [19, 23, "i"], [19, 25, "i"], [20, 22, "i"], [21, 24, "i"], [22, 23, "i"], [23, 26, "i"], [24, 25, "i"], [25, 26, "i"]],cellEdges:[[[0, 0, 0], [0, 0, 5.64]], [[0, 0, 0], [0, 5.64, 0]], [[0, 0, 0], [5.64, 0, 0]], [[0, 0, 5.64], [0, 5.64, 5.64]], [[0, 0, 5.64], [5.64, 0, 5.64]], [[0, 5.64, 0], [0, 5.64, 5.64]], [[0, 5.64, 0], [5.64, 5.64, 0]], [[0, 5.64, 5.64], [5.64, 5.64, 5.64]], [[5.64, 0, 0], [5.64, 0, 5.64]], [[5.64, 0, 0], [5.64, 5.64, 0]], [[5.64, 0, 5.64], [5.64, 5.64, 5.64]], [[5.64, 5.64, 0], [5.64, 5.64, 5.64]]],el:{"Na": {"c": "#f0884a", "r": 0.5, "n": "Natrium-Ion"}, "Cl": {"c": "#5fc46a", "r": 0.8, "n": "Chlorid-Ion"}}});
+const cv=document.getElementById('sim'),ctx=cv.getContext('2d');let W,H,s,ions,waters,t0,bb;
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function init(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;s=W/22;
+ions=[];const cols=10,rows=5,x0=W/2-(cols-1)*s/2,y0=H-s*1.2-(rows-1)*s;
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)ions.push({na:(r+c)%2===0,x:x0+c*s,y:y0+r*s,hx:x0+c*s,hy:y0+r*s,free:false,vx:0,vy:0,r,c,shell:0});
+bb={x0:x0-s*.6,x1:x0+(cols-1)*s+s*.6,y0:y0-s*.6};waters=[];while(waters.length<110){const x=Math.random()*W,y=Math.random()*H;if(x>bb.x0-s*.3&&x<bb.x1+s*.3&&y>bb.y0-s*.3)continue;waters.push({x,y,a:Math.random()*6.3,vx:0,vy:0,ion:null,k:0})}t0=0}
+function exposed(i){const n=ions.filter(j=>!j.free&&Math.abs(j.r-i.r)+Math.abs(j.c-i.c)===1).length;return 4-n}
+let next=1.2;
+function step(dt){t0+=dt;
+if(t0>next){next=t0+1.6;const cand=ions.filter(i=>!i.free).map(i=>[exposed(i)+(i.r===0?.5:0)-i.r*.01,i]).sort((a,b)=>b[0]-a[0]);
+if(cand.length&&cand[0][0]>=2){const i=cand[0][1];i.free=true;i.t=t0;i.vx=(i.c<5?-1:1)*(8+Math.random()*12);i.vy=-22-Math.random()*12;
+const fw=waters.filter(w=>!w.ion).sort((a,b)=>Math.hypot(a.x-i.x,a.y-i.y)-Math.hypot(b.x-i.x,b.y-i.y)).slice(0,i.na?6:6);fw.forEach((w,k)=>{w.ion=i;w.k=k})}}
+for(const i of ions)if(i.free){i.x+=i.vx*dt;i.y+=i.vy*dt;i.vx+=(Math.random()-.5)*60*dt;i.vy+=(Math.random()-.5)*60*dt;i.vy*=.995;i.vx*=.995;
+if(i.y<s*1.2){i.y=s*1.2;i.vy=Math.abs(i.vy)}if(i.x<s)i.vx=Math.abs(i.vx);if(i.x>W-s)i.vx=-Math.abs(i.vx);if(i.y>H-s)i.vy=-Math.abs(i.vy);
+const top=ions.filter(j=>!j.free).reduce((m,j)=>Math.min(m,j.y),H);if(i.x>bb.x0-s&&i.x<bb.x1+s&&i.y>top-s*1.6&&t0-(i.t||0)>2)i.vy-=50*dt}
+const fr=ions.filter(i=>i.free);for(let a=0;a<fr.length;a++)for(let b2=a+1;b2<fr.length;b2++){const p=fr[a],q=fr[b2],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;if(d<s*2.8){const f=(s*2.8-d)*2*dt;p.x-=dx/d*f;p.y-=dy/d*f;q.x+=dx/d*f;q.y+=dy/d*f}}
+for(const w of waters){if(w.ion){const ang=w.k/6*6.283,R=s*.95;const tx=w.ion.x+Math.cos(ang)*R,ty=w.ion.y+Math.sin(ang)*R;w.x+=(tx-w.x)*Math.min(1,dt*3);w.y+=(ty-w.y)*Math.min(1,dt*3);
+const toIon=Math.atan2(w.ion.y-w.y,w.ion.x-w.x);w.a=w.ion.na?toIon+Math.PI:toIon}
+else{w.vx+=(Math.random()-.5)*80*dt;w.vy+=(Math.random()-.5)*80*dt;w.vx*=.96;w.vy*=.96;w.x+=w.vx*dt*(red?.2:1);w.y+=w.vy*dt*(red?.2:1);w.a+=(Math.random()-.5)*dt*4;
+if(w.x<0)w.x=W;if(w.x>W)w.x=0;if(w.y<s*.3)w.vy=Math.abs(w.vy);
+if(w.y>H-s*.3)w.vy=-Math.abs(w.vy);
+const fixed=ions.filter(i=>!i.free);for(const i of fixed){const dx=w.x-i.x,dy=w.y-i.y,d=Math.hypot(dx,dy);if(d<s*.75){w.x=i.x+dx/d*s*.75;w.y=i.y+dy/d*s*.75}}}}}
+function drawW(w){const o=s*.22;ctx.save();ctx.translate(w.x,w.y);ctx.rotate(w.a);
+ctx.fillStyle='#f2f4f6';for(const g of [.91,-.91]){ctx.beginPath();ctx.arc(Math.cos(g)*o*1.2,Math.sin(g)*o*1.2,o*.6,0,7);ctx.fill()}
+ctx.fillStyle='#e8574a';ctx.beginPath();ctx.arc(0,0,o,0,7);ctx.fill();ctx.restore()}
+function draw(){ctx.fillStyle='#0d1a24';ctx.fillRect(0,0,W,H);
+for(const i of ions){ctx.beginPath();ctx.arc(i.x,i.y,i.na?s*.3:s*.45,0,7);ctx.fillStyle=i.na?'#f0884a':'#5fc46a';ctx.fill();ctx.fillStyle='#0e1318';ctx.font=`700 ${Math.round(s*.38)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i.na?'+':'−',i.x,i.y+1)}
+for(const w of waters)drawW(w)}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;step(dt);draw();requestAnimationFrame(loop)}
+document.getElementById('re').onclick=()=>{init();next=1.2};
+new ResizeObserver(()=>{init()}).observe(cv);init();requestAnimationFrame(loop);
+}</script>
+</body>
+</html>

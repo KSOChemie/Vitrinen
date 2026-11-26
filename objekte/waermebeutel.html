@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wärmebeutel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>:root{--acc:#f0884a;--acc2:#f2c14e}
+.sim{position:relative;aspect-ratio:16/10}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;background:#0a0f13}
+.temp{position:absolute;right:10px;top:10px;font:600 22px/1 Sora,sans-serif;background:rgba(14,19,24,.85);padding:8px 12px;border-radius:10px}
+.status{margin-top:10px;font-size:15px;min-height:3em}
+.status b{color:var(--acc2)}
+.graph{position:relative;height:130px;margin-top:10px}
+.graph canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;background:#0a0f13}
+button:disabled{opacity:.35;cursor:default}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.oct svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Energie</span></div>
+
+<h1>Wärmebeutel mit Natriumacetat</h1>
+<p class="lead">Ein Klick auf das Metallplättchen, und die klare Flüssigkeit wird innert Sekunden fest und warm. Wiederverwendbar, ganz ohne Batterie.</p>
+
+<div class="facts">
+<div><b>Füllung</b><span>Natriumacetat-Trihydrat, meist mit etwas zusätzlichem Wasser</span></div>
+<div><b>Formel</b><span>CH<sub>3</sub>COONa · 3 H<sub>2</sub>O (M = 136.08 g/mol)</span></div>
+<div><b>Schmelztemperatur</b><span>58 °C</span></div>
+<div><b>Temperatur des aktivierten Beutels</b><span>ca. 50 – 54 °C</span></div>
+<div><b>Gespeicherte Wärme</b><span>rund 260 J pro Gramm Trihydrat</span></div>
+<div><b>Kristallsystem</b><span>monoklin, Dichte 1.45 g/cm<sup>3</sup></span></div>
+</div>
+
+<h2>Was ist das?</h2>
+<p>Im Beutel befindet sich Natriumacetat, das Natriumsalz der Essigsäure, gelöst in seinem eigenen Kristallwasser. Dazu kommt ein kleines, gewölbtes Metallplättchen. Natriumacetat ist ungiftig und wird sogar als Lebensmittelzusatzstoff verwendet (E 262). Hergestellt wird es aus Essigsäure und Natronlauge:</p>
+<div class="eq">CH<sub>3</sub>COOH + NaOH → CH<sub>3</sub>COONa + H<sub>2</sub>O</div>
+
+<h2>Die Chemie dahinter</h2>
+<p>Festes Natriumacetat-Trihydrat schmilzt bei 58 °C. Genau genommen löst sich das Salz dabei in seinem eigenen, frei werdenden Kristallwasser. Kühlt die Flüssigkeit danach ab, müsste sie eigentlich wieder kristallisieren. Das tut sie aber nicht: Es entsteht eine <b>übersättigte Lösung</b> (oft auch «unterkühlte Schmelze» genannt), die bei Raumtemperatur monatelang flüssig bleiben kann. Dieser Zustand ist <b>metastabil</b>: Er ist nicht der energetisch günstigste, wird aber nicht von selbst verlassen. Damit Kristalle wachsen können, braucht es zuerst einen Kristallkeim. Dessen Bildung muss eine Energiebarriere überwinden, denn ein winziger Keim hat im Verhältnis zu seinem Volumen eine grosse, energetisch ungünstige Oberfläche.</p>
+<p>Beim Knicken des Plättchens entstehen solche Keime. Wie genau, ist bis heute nicht vollständig geklärt. Nach einer verbreiteten Erklärung überdauern in feinen Rissen des Metalls winzige Kristallreste, die beim Knicken freigesetzt werden. Danach geht es schnell: Ionen und Wasser-Moleküle lagern sich an das wachsende Kristallgitter an, und die Kristallisationsfront wandert durch den ganzen Beutel.</p>
+<div class="eq">Na<sup>+</sup>(aq) + CH<sub>3</sub>COO<sup>−</sup>(aq) + 3 H<sub>2</sub>O(l) → CH<sub>3</sub>COONa · 3 H<sub>2</sub>O(s) &nbsp;&nbsp; exotherm</div>
+<p>Beim Einbau in das Gitter bilden sich neue Anziehungskräfte zwischen Ionen und Wasser-Molekülen, und die dabei frei werdende Energie wird als Wärme abgegeben. Es ist genau die Energie, die zuvor beim Schmelzen aufgenommen wurde. Der Beutel ist also ein <b>Latentwärmespeicher</b>: Die Wärme steckt «verborgen» (lateinisch <i>latens</i>) im flüssigen Zustand und wird erst beim Erstarren wieder frei.</p>
+
+<figure class="fig">
+<div class="sim"><canvas id="c"></canvas><div class="temp" id="t">22 °C</div></div>
+<div class="status" id="st"></div>
+<div class="ctrl"><button id="go">Plättchen knicken</button><button class="ghost" id="rs">Aufkochen (regenerieren)</button></div>
+<div class="leg"><span><i style="background:#f0884a"></i>Natrium-Ion</span><span><i style="background:#c9d3dc"></i>Acetat-Ion</span><span><i style="background:#5ec8e5"></i>Wasser-Molekül</span><span>Linien: Bindungen Na<sup>+</sup>–O · gestrichelt: Wasserstoffbrücken</span></div>
+<div class="graph"><canvas id="g"></canvas></div>
+<figcaption>Vereinfachtes 2D-Teilchenmodell. Im Kristall schwingen die Teilchen nur um feste Gitterplätze, in der Flüssigkeit wechseln sie ständig ihre Nachbarn. Die Wanderungsgeschwindigkeit in der Flüssigkeit ist realistisch skaliert: Bei 100 °C ist sie rund viermal so gross wie bei 22 °C, weil die Zähigkeit (Viskosität) mit steigender Temperatur stark abnimmt. Unten: Temperaturverlauf.</figcaption>
+</figure>
+
+<h2>Ein Blick ins Kristallgitter</h2>
+<p>Im festen Natriumacetat-Trihydrat ist jedes <b>Natrium-Ion</b> von sechs Sauerstoff-Atomen umgeben, die von Wasser-Molekülen und Acetat-Ionen stammen. Die sechs Sauerstoff-Atome bilden ein leicht verzerrtes <b>Oktaeder</b>. Benachbarte Oktaeder teilen sich jeweils eine Kante, also zwei Sauerstoff-Atome. Dadurch entstehen lange <b>Ketten</b> aus Oktaedern. Zusammengehalten werden diese Ketten durch <b>Wasserstoffbrücken</b> zwischen den Wasser-Molekülen und den Sauerstoff-Atomen der Acetat-Ionen, sodass ein dreidimensionales Netzwerk entsteht.</p>
+<figure class="fig oct">
+<svg viewBox="0 0 520 250" aria-label="Kette aus kantenverknüpften Oktaedern">
+<g id="o1"></g>
+</svg>
+<figcaption>Ausschnitt aus einer Kette: drei NaO<sub>6</sub>-Oktaeder. Orange: Natrium-Ionen. Rot: die Sauerstoff-Atome, die direkt an ein Natrium-Ion gebunden sind. Jedes dieser Sauerstoff-Atome gehört entweder zu einem Wasser-Molekül oder zu einem Acetat-Ion; der Rest dieser Teilchen (H-Atome, CH<sub>3</sub>- und C-Atom des Acetat-Ions) ist der Übersicht halber weggelassen. Je zwei benachbarte Oktaeder teilen sich eine Kante (gelbe Linie).</figcaption>
+</figure>
+<p>Im 2D-Modell oben ist diese Anordnung stark vereinfacht: Jedes Natrium-Ion hat dort nur vier statt sechs Nachbarn in der Zeichenebene, die Ketten verlaufen waagrecht, und zwischen den Ketten liegen Acetat-Ionen und weitere Wasser-Moleküle, die über Wasserstoffbrücken verbunden sind. Das Verhältnis der Teilchen entspricht aber der Formel: Auf ein Natrium-Ion und ein Acetat-Ion kommen drei Wasser-Moleküle.</p>
+
+<h2>Warum nicht heisser als 58 °C?</h2>
+<p>Bei der Schmelztemperatur stehen fester und flüssiger Zustand im Gleichgewicht. Würde der Beutel wärmer, könnte nichts mehr auskristallisieren. Die Temperatur bleibt deshalb lange auf einem Plateau knapp unterhalb von 58 °C, solange noch Flüssigkeit kristallisiert. Erst wenn alles fest ist, kühlt der Beutel ab. Das macht ihn sicher und angenehm warm. Dasselbe Plateau zeigt sich in umgekehrter Richtung beim Regenerieren: Während des Schmelzens bleibt die Temperatur bei 58 °C stehen, obwohl ständig Wärme zugeführt wird.</p>
+
+<h2>Regenerieren</h2>
+<p>Der feste Beutel wird etwa 10 Minuten in kochendes Wasser gelegt, bis wirklich <b>alle</b> Kristalle geschmolzen sind. Danach wird er ungestört auf Raumtemperatur abgekühlt und ist wieder «geladen». Dieser Kreislauf kann viele hundert Male wiederholt werden.</p>
+
+<h2>Latentwärmespeicher in der Technik</h2>
+<p>Dasselbe Prinzip wird auch in grossem Massstab genutzt: Natriumacetat-Trihydrat und andere Salzhydrate dienen als Speichermaterial in Warmwasserspeichern, zum Beispiel in Kombination mit Wärmepumpen. Weil beim Phasenübergang viel Energie bei konstanter Temperatur aufgenommen oder abgegeben wird, kann auf kleinem Raum deutlich mehr Wärme gespeichert werden als mit Wasser allein.</p>
+
+<section class="think">
+<h2>Weiterdenken</h2>
+<details><summary>Wie viel Wärme gibt ein Beutel mit 100 g Füllung ab?</summary><p>Etwa 100 g · 260 J/g ≈ 26 kJ. Damit könnten rund 80 g Wasser von 20 °C auf 100 °C erwärmt werden. Echte Beutel enthalten etwas zusätzliches Wasser, deshalb liegt der Wert dort etwas tiefer.</p></details>
+<details><summary>Warum reicht es nicht, den Beutel nur auf 60 °C zu erwärmen?</summary><p>Bleiben auch nur winzige Kristallreste übrig, wirken sie beim Abkühlen als Keime, und der Beutel kristallisiert sofort wieder aus.</p></details>
+<details><summary>Ist der Vorgang eine chemische Reaktion oder ein Phasenübergang?</summary><p>Vor allem ein Phasenübergang (flüssig → fest). Es entstehen keine neuen Stoffe, aber neue Wechselwirkungen zwischen den Teilchen: Bindungen zwischen Natrium-Ionen und Sauerstoff-Atomen (Ion-Dipol-Wechselwirkungen zum Kristallwasser) sowie Wasserstoffbrücken.</p></details>
+<details><summary>Warum bewegen sich die Teilchen im festen Zustand überhaupt?</summary><p>Oberhalb des absoluten Nullpunkts (−273.15 °C) schwingen alle Teilchen um ihre Gitterplätze. Je höher die Temperatur, desto heftiger. Beim Schmelzpunkt werden die Schwingungen so stark, dass das Gitter zusammenbricht.</p></details>
+</section>
+
+<section class="src">
+<h2>Quellen und mehr</h2>
+<ul>
+<li><a href="https://de.wikipedia.org/wiki/Natriumacetat">Natriumacetat – Wikipedia</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Sodium_acetate">Sodium acetate (Kristallstruktur des Trihydrats) – Wikipedia (englisch)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Latentw%C3%A4rmespeicher">Latentwärmespeicher – Wikipedia</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Keimbildung">Keimbildung – Wikipedia</a></li>
+<li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Sodium-acetate">Natriumacetat – PubChem (englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/%C3%9Cbers%C3%A4ttigung">Übersättigung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Unterk%C3%BChlung">Unterkühlung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Schmelzenthalpie">Schmelzenthalpie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Kristallwasser">Kristallwasser – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/W%C3%A4rmekissen">Wärmekissen – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Absoluter_Nullpunkt">Absoluter Nullpunkt – Wikipedia</a></li></ul>
+</section>
+<p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
+</main>
+<script>{
+/* Oktaederkette */
+{const g=document.getElementById('o1');const ex=[55,-38],ey=[55,38],ez=[0,-82];let s='';
+const cs=[[150,135],[260,135],[370,135]];
+const V=c=>[[c[0]+ex[0],c[1]+ex[1]],[c[0]-ex[0],c[1]-ex[1]],[c[0]+ey[0],c[1]+ey[1]],[c[0]-ey[0],c[1]-ey[1]],[c[0]+ez[0],c[1]+ez[1]],[c[0]-ez[0],c[1]-ez[1]]];
+const E=[[0,2],[2,1],[1,3],[3,0],[0,4],[1,4],[2,4],[3,4],[0,5],[1,5],[2,5],[3,5]];
+for(const c of cs){const v=V(c);s+=`<polygon points="${[v[0],v[4],v[2]].join(' ')}" fill="#f0884a" fill-opacity=".10"/><polygon points="${[v[0],v[5],v[2]].join(' ')}" fill="#f0884a" fill-opacity=".16"/>`;
+for(const[a,b]of E)s+=`<line x1="${v[a][0]}" y1="${v[a][1]}" x2="${v[b][0]}" y2="${v[b][1]}" stroke="#6b7782" stroke-width="1.5"/>`;
+for(let i=0;i<6;i++)s+=`<line x1="${c[0]}" y1="${c[1]}" x2="${v[i][0]}" y2="${v[i][1]}" stroke="#f0884a" stroke-opacity=".5" stroke-dasharray="2 3"/>`}
+for(let k=0;k<2;k++){const v=V(cs[k]);s+=`<line x1="${v[0][0]}" y1="${v[0][1]}" x2="${v[2][0]}" y2="${v[2][1]}" stroke="#f2c14e" stroke-width="4"/>`}
+for(const c of cs){for(const p of V(c))s+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#e8574a"/>`;s+=`<circle cx="${c[0]}" cy="${c[1]}" r="11" fill="#f0884a"/>`}
+s+=`<g font-family="Atkinson Hyperlegible,sans-serif" font-size="15" fill="#9aa7b3"><line x1="150" y1="135" x2="95" y2="222" stroke="#9aa7b3"/><text x="90" y="240" text-anchor="middle">Na⁺-Ion</text><text x="205" y="30" text-anchor="middle" fill="#f2c14e">gemeinsame Kante</text><line x1="205" y1="38" x2="205" y2="92" stroke="#f2c14e" stroke-dasharray="3 3"/><line x1="425" y1="97" x2="440" y2="44" stroke="#9aa7b3"/><text x="400" y="22">O-Atom von H₂O</text><text x="400" y="38">oder Acetat-Ion</text></g>`;
+g.innerHTML=s}
+
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),tEl=document.getElementById('t'),st=document.getElementById('st'),go=document.getElementById('go'),rs=document.getElementById('rs');
+const gc=document.getElementById('g'),gx=gc.getContext('2d');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL={na:'#f0884a',ac:'#c9d3dc',w:'#5ec8e5'};
+let W,H,s,P=[],S=[],T=22,phase='meta',front=0,ox,oy,Rm=0,hold=0,hist=[],acc=0,last=performance.now();
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.4;
+function build(){
+const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);W=r.width;H=r.height;
+s=W/13;const v=s*.5;S=[];
+const cols=Math.floor((W-s*.5)/s),x0=(W-(cols-1)*s)/2-s*.25,rows=Math.floor((H-v)/v);
+for(let r=0;r<rows;r++){const y=v*.8+r*v,m=r%4;
+for(let i=0;i<cols;i++){const xa=x0+i*s,xb=x0+(i+.5)*s;
+if(m===0||m===2)S.push({x:xa,y,t:'w',r,i});
+else if(m===1){if(xb<W-s*.2)S.push({x:xb,y,t:'na',r,i})}
+else{S.push({x:xa,y,t:'w',r,i});if(xb<W-s*.2)S.push({x:xb,y,t:'ac',r,i})}}}
+P=S.map(q=>({t:q.t,hx:Math.random()*W,hy:Math.random()*H,ox:0,oy:0,vx:0,vy:0,site:-1}));
+S.forEach(q=>q.p=-1);
+const key={};S.forEach((q,i)=>key[q.r+'_'+q.i+'_'+q.t]=i);S.forEach(q=>{q.nb=[[-1,0],[-1,1],[1,0],[1,1]].map(([dr,di])=>key[(q.r+dr)+'_'+(q.i+di)+'_w']).filter(x=>x!==undefined)});
+if(phase!=='meta'&&phase!=='cool'){phase='meta';T=22}
+}
+function Dfac(){const K=T+273.15;return K/295*Math.exp(1924*(1/295-1/K))}
+function capture(){
+const order=S.map((q,i)=>[Math.hypot(q.x-ox,q.y-oy),i]).filter(a=>a[0]<front&&S[a[1]].p<0);
+for(const[,i]of order){const q=S[i];let best=-1,bd=1e9;
+P.forEach((p,j)=>{if(p.site<0&&p.t===q.t){const dd=(p.hx-q.x)**2+(p.hy-q.y)**2;if(dd<bd){bd=dd;best=j}}});
+if(best>=0){P[best].site=i;q.p=best}}}
+function melt(){const cx=W/2,cy=H/2;S.forEach(q=>{if(q.p>=0&&Math.hypot(q.x-cx,q.y-cy)>Rm){const p=P[q.p];p.site=-1;p.hx=q.x;p.hy=q.y;q.p=-1}})}
+const solidAll=()=>P.every(p=>p.site>=0),liquidAll=()=>P.every(p=>p.site<0);
+function update(dt){
+const maxR=Math.hypot(W,H);
+if(phase==='meta'){T+=(22-T)*Math.min(1,dt/4)}
+else if(phase==='cryst'){front+=dt*W*.18;capture();T+=(54-T)*Math.min(1,dt/1.2);if(solidAll()){phase='solidCool';hold=0}}
+else if(phase==='solidCool'){hold+=dt;if(hold>2)T+=(22-T)*Math.min(1,dt/6);if(T<22.6){T=22;phase='solid'}}
+else if(phase==='heat1'){T=Math.min(58,T+dt*9);if(T>=58){phase='melt';Rm=maxR/2}}
+else if(phase==='melt'){T=58;Rm-=dt*maxR/2/5;melt();if(liquidAll()){phase='heat2'}}
+else if(phase==='heat2'){T=Math.min(100,T+dt*10);if(T>=100){phase='boil';hold=0}}
+else if(phase==='boil'){hold+=dt;if(hold>2.5)phase='cool'}
+else if(phase==='cool'){T+=(22-T)*Math.min(1,dt/4);if(T<22.5){phase='meta'}}
+const K=T+273.15,f=Math.sqrt(K/295)*(red?.2:1),D=Dfac()*(red?.2:1);
+for(const p of P){
+if(p.site>=0){const q=S[p.site];p.hx+=(q.x-p.hx)*Math.min(1,dt*4);p.hy+=(q.y-p.hy)*Math.min(1,dt*4)}
+else{p.hx+=gauss()*s*.035*D*Math.sqrt(dt*60);p.hy+=gauss()*s*.035*D*Math.sqrt(dt*60);
+if(p.hx<s*.2)p.hx=s*.2;if(p.hx>W-s*.2)p.hx=W-s*.2;if(p.hy<s*.2)p.hy=s*.2;if(p.hy>H-s*.2)p.hy=H-s*.2}
+const amp=(p.site>=0?.035:.06)*s*f;
+p.vx+=gauss()*amp*.5;p.vy+=gauss()*amp*.5;p.vx*=.8;p.vy*=.8;p.ox=(p.ox+p.vx)*.85;p.oy=(p.oy+p.vy)*.85}
+acc+=dt;if(acc>.1){acc=0;hist.push(T);if(hist.length>600)hist.shift()}
+}
+const TXT={meta:'<b>Übersättigte Lösung bei Raumtemperatur.</b> Metastabil: Die Teilchen sind ungeordnet und wandern langsam umher, obwohl die Temperatur weit unter 58 °C liegt.',
+cryst:'<b>Kristallisation.</b> Vom Keim aus ordnen sich die Teilchen zum Gitter. Die frei werdende Energie erwärmt den Beutel.',
+solidCool:'<b>Fest und warm.</b> Alles ist kristallisiert, nun gibt der Beutel seine Wärme an die Umgebung ab.',
+solid:'<b>Fester Beutel bei Raumtemperatur.</b> Die Teilchen schwingen nur noch um ihre Gitterplätze. Zum Regenerieren wird der Beutel aufgekocht.',
+heat1:'<b>Im kochenden Wasser.</b> Der feste Beutel erwärmt sich, die Gitterschwingungen werden stärker.',
+melt:'<b>Schmelzen bei 58 °C.</b> Die zugeführte Wärme wird zum Aufbrechen des Gitters gebraucht. Die Temperatur bleibt konstant, bis alles geschmolzen ist.',
+heat2:'<b>Flüssig, weiter erwärmt.</b> Bei höherer Temperatur bewegen sich die Teilchen deutlich schneller.',
+boil:'<b>100 °C:</b> Alle Kristallreste sind sicher aufgelöst.',
+cool:'<b>Abkühlen ohne Kristallisation.</b> Die Lösung bleibt auch unter 58 °C flüssig, die Teilchen werden langsamer.'};
+function draw(){
+ctx.fillStyle='#0a0f13';ctx.fillRect(0,0,W,H);
+const pos=p=>[p.hx+p.ox,p.hy+p.oy];
+ctx.lineWidth=1.2;
+for(const q of S){if(q.t!=='na'||q.p<0)continue;const a=pos(P[q.p]);
+for(const ni of q.nb){const n=S[ni];if(n.p>=0){const b=pos(P[n.p]);ctx.strokeStyle='rgba(240,136,74,.45)';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}}
+ctx.setLineDash([3,4]);
+for(const q of S){if(q.t!=='ac'||q.p<0)continue;const a=pos(P[q.p]);
+for(const ni of q.nb){const n=S[ni];if(n.p>=0){const b=pos(P[n.p]);ctx.strokeStyle='rgba(201,211,220,.35)';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}}}
+ctx.setLineDash([]);
+for(const p of P){const[x,y]=pos(p);const r=p.t==='ac'?s*.17:p.t==='na'?s*.11:s*.12;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=COL[p.t];ctx.globalAlpha=p.site>=0?1:.8;ctx.fill();ctx.globalAlpha=1;
+if(p.t==='ac'){ctx.fillStyle='#0a0f13';ctx.font=`${Math.round(s*.17)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('−',x,y)}
+else if(p.t==='na'&&s>34){ctx.fillStyle='#0a0f13';ctx.font=`${Math.round(s*.15)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('+',x,y)}}
+if(phase==='cryst'){ctx.beginPath();ctx.arc(ox,oy,front,0,7);ctx.strokeStyle='rgba(242,193,78,.4)';ctx.lineWidth=2;ctx.stroke()}
+tEl.textContent=Math.round(T)+' °C';
+st.innerHTML=TXT[phase];
+go.disabled=!((phase==='meta'||phase==='cool')&&T<58);
+rs.disabled=!(phase==='solid'||phase==='solidCool');
+graph();
+}
+function graph(){
+const r=gc.getBoundingClientRect(),d=devicePixelRatio||1;if(gc.width!==Math.round(r.width*d)){gc.width=r.width*d;gc.height=r.height*d}
+gx.setTransform(d,0,0,d,0,0);const GW=r.width,GH=r.height,L=34,y=t=>8+(1-t/110)*(GH-26);
+gx.fillStyle='#0a0f13';gx.fillRect(0,0,GW,GH);
+gx.font='12px "Atkinson Hyperlegible",sans-serif';gx.fillStyle='#9aa7b3';gx.textAlign='right';gx.textBaseline='middle';
+for(const t of [0,22,58,100]){gx.fillText(t+'°',L-6,y(t));gx.strokeStyle=t===58?'rgba(242,193,78,.5)':'#2a343e';gx.setLineDash(t===58?[4,4]:[]);gx.beginPath();gx.moveTo(L,y(t));gx.lineTo(GW-6,y(t));gx.stroke()}
+gx.setLineDash([]);gx.textAlign='left';gx.fillStyle='rgba(242,193,78,.8)';gx.fillText('Schmelztemperatur',L+6,y(58)-9);
+gx.fillStyle='#9aa7b3';gx.textAlign='right';gx.fillText('Zeit (letzte 60 s)',GW-8,GH-8);
+gx.strokeStyle='#f0884a';gx.lineWidth=2.5;gx.beginPath();const n=hist.length;hist.forEach((t,i)=>{const x=L+(GW-6-L)*(i+600-n)/600;i?gx.lineTo(x,y(t)):gx.moveTo(x,y(t))});gx.stroke();
+}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(loop)}
+go.onclick=()=>{ox=W*.12;oy=H*.85;front=0;phase='cryst'};
+rs.onclick=()=>{phase='heat1'};
+const ro=new ResizeObserver(()=>build());ro.observe(cv);
+build();requestAnimationFrame(loop);
+}</script>
+</body>
+</html>
