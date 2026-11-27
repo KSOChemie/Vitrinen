@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Auswertung der Bewertungen</title>
+<link rel="stylesheet" href="style.css">
+<style>:root{--acc:#8fd36a;--acc2:#f2c14e}
+table.aus{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.92rem}
+table.aus th,table.aus td{padding:.42rem .5rem;border-bottom:1px solid #243039;text-align:right}
+table.aus th:nth-child(1),table.aus td:nth-child(1),
+table.aus th:nth-child(2),table.aus td:nth-child(2){text-align:left}
+table.aus th{color:#9fb0bf;font-weight:600;cursor:pointer;white-space:nowrap}
+table.aus th:hover{color:var(--acc)}
+.bar{height:7px;border-radius:4px;background:#243039;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;background:var(--acc)}
+button.go{margin-right:.6rem;padding:.55rem 1rem;border-radius:10px;border:1px solid #2c3a45;
+  background:#1d262e;color:#d8e2ea;cursor:pointer;font:inherit}
+button.go:hover{border-color:var(--acc);color:var(--acc)}
+#prog{color:#9fb0bf;font-size:.92rem;margin-top:.8rem}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html">&larr; Alle Vitrinenobjekte</a><span class="tag">intern</span></div>
+<h1>Auswertung der Bewertungen</h1>
+<p class="lead">Diese Seite ruft die Z&auml;hlerst&auml;nde ab. Sie ist nicht von der &Uuml;bersicht aus verlinkt.</p>
+<p class="note">Erst beim Tippen auf &laquo;Zahlen laden&raquo; werden Daten abgerufen. Der Dienst erlaubt
+30 Abfragen pro 10 Sekunden, deshalb dauert ein vollst&auml;ndiger Durchgang gut anderthalb Minuten.
+Jeder Abruf setzt die Haltbarkeit eines Z&auml;hlers auf sechs Monate zur&uuml;ck &ndash; wer die Seite
+gelegentlich &ouml;ffnet, h&auml;lt alle Z&auml;hler am Leben.</p>
+<p><button class="go" id="start">Zahlen laden</button><button class="go" id="csv" hidden>Als CSV speichern</button></p>
+<div id="prog"></div>
+<table class="aus" id="tab" hidden><thead><tr>
+<th data-k="g">Gruppe</th><th data-k="n">Objekt</th>
+<th data-k="gut">gut</th><th data-k="mittel">geht so</th><th data-k="schlecht">nicht gut</th>
+<th data-k="sum">Stimmen</th><th data-k="quote">Zustimmung</th></tr></thead><tbody></tbody></table>
+<p class="foot">Fachschaft Chemie &middot; Vitrinenobjekte</p>
+</main>
+<script>
+const OBJ=[{"g": "Analytik", "n": "Massenspektrometrie", "s": "massenspektrometrie"}, {"g": "Analytik", "n": "Quadrupol-Massenspektrometer", "s": "quadrupol-ms"}, {"g": "Indikatoren und Farbstoffe", "n": "Bromthymolblau", "s": "bromthymolblau"}, {"g": "Indikatoren und Farbstoffe", "n": "Phenolphthalein", "s": "phenolphthalein"}, {"g": "Indikatoren und Farbstoffe", "n": "Methylorange", "s": "methylorange"}, {"g": "Indikatoren und Farbstoffe", "n": "Thymolblau", "s": "thymolblau"}, {"g": "Indikatoren und Farbstoffe", "n": "Universalindikator", "s": "universalindikator"}, {"g": "Indikatoren und Farbstoffe", "n": "Orange II", "s": "orange-ii"}, {"g": "Energie im Beutel", "n": "Wärmebeutel (Natriumacetat)", "s": "waermebeutel"}, {"g": "Energie im Beutel", "n": "Kühlpack (Instant Ice Pack)", "s": "kuehlpack"}, {"g": "Salze, Minerale und Kristalle", "n": "Kaliumaluminiumsulfat (Alaun)", "s": "alaun"}, {"g": "Salze, Minerale und Kristalle", "n": "Kupfer(II)-sulfat", "s": "kupfersulfat"}, {"g": "Salze, Minerale und Kristalle", "n": "Pyrit", "s": "pyrit"}, {"g": "Salze, Minerale und Kristalle", "n": "Fluorit", "s": "fluorit"}, {"g": "Salze, Minerale und Kristalle", "n": "Rosenquarz", "s": "rosenquarz"}, {"g": "Salze, Minerale und Kristalle", "n": "Amethyst", "s": "amethyst"}, {"g": "Salze, Minerale und Kristalle", "n": "Quarzgeode", "s": "quarzgeode"}, {"g": "Salze, Minerale und Kristalle", "n": "Kyanit (blau und schwarz)", "s": "kyanit"}, {"g": "Salze, Minerale und Kristalle", "n": "Gelber Calcit", "s": "calcit"}, {"g": "Salze, Minerale und Kristalle", "n": "Siliciumcarbid", "s": "siliciumcarbid"}, {"g": "Grundkonzepte", "n": "Lösevorgang von Salzen in Wasser", "s": "loesevorgang"}, {"g": "Grundkonzepte", "n": "Dichteanomalie von Wasser", "s": "dichteanomalie"}, {"g": "Grundkonzepte", "n": "Molares Gasvolumen", "s": "molares-gasvolumen"}, {"g": "Stoffe des Alltags", "n": "Benzol", "s": "benzol"}, {"g": "Stoffe des Alltags", "n": "Fett", "s": "fett"}, {"g": "Stoffe des Alltags", "n": "Glycerin", "s": "glycerin"}, {"g": "Stoffe des Alltags", "n": "Koffein", "s": "koffein"}, {"g": "Stoffe des Alltags", "n": "Ascorbinsäure (Vitamin C)", "s": "ascorbinsaeure"}, {"g": "Stoffe des Alltags", "n": "Acetylsalicylsäure (Aspirin)", "s": "acetylsalicylsaeure"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Nahrungsergänzungsmittel", "s": "nahrungsergaenzungsmittel"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Proteinshakes", "s": "proteinshakes"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Essentielle Aminosäuren", "s": "essentielle-aminosaeuren"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Kreatin", "s": "kreatin"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Collagen", "s": "collagen"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Vitamin-C-Komplex", "s": "vitamin-c-komplex"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Magnesiumbisglycinat", "s": "magnesiumbisglycinat"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Magnesium Vital", "s": "magnesium-vital"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Kaliumcitrat", "s": "kaliumcitrat"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Kupfer", "s": "kupfer"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Coenzym Q10", "s": "coenzym-q10"}, {"g": "Nahrungsergänzung und Sporternährung", "n": "Haematozym", "s": "haematozym"}, {"g": "Pflanzendrogen", "n": "Pflanzendrogen (Übersicht)", "s": "pflanzendrogen"}, {"g": "Pflanzendrogen", "n": "Gentianae radix (Enzianwurzel)", "s": "gentianae-radix"}, {"g": "Pflanzendrogen", "n": "Veratri rhizoma (Germer)", "s": "veratri-rhizoma"}, {"g": "Pflanzendrogen", "n": "Quillaiae cortex (Seifenrinde)", "s": "quillaiae-cortex"}, {"g": "Pflanzendrogen", "n": "Matricariae flos (Kamille)", "s": "matricariae-flos"}, {"g": "Pflanzendrogen", "n": "Absinthii herba (Wermut)", "s": "absinthii-herba"}, {"g": "Arzneimittel", "n": "Inflamac (Diclofenac)", "s": "diclofenac"}, {"g": "Arzneimittel", "n": "Spiricort (Prednisolon)", "s": "prednisolon"}, {"g": "Arzneimittel", "n": "Cetrin (Cetirizin)", "s": "cetirizin"}, {"g": "Arzneimittel", "n": "Xanax (Alprazolam)", "s": "alprazolam"}, {"g": "Arzneimittel", "n": "Pantoprazol (Protonenpumpenhemmer)", "s": "pantoprazol"}, {"g": "Arzneimittel", "n": "Ritalin (Methylphenidathydrochlorid)", "s": "methylphenidat"}, {"g": "Arzneimittel", "n": "Tramadol", "s": "tramadol"}, {"g": "Arzneimittel", "n": "Allopurinol", "s": "allopurinol"}, {"g": "Arzneimittel", "n": "Bisoprolol", "s": "bisoprolol"}, {"g": "Arzneimittel", "n": "Tambocor (Flecainid)", "s": "flecainid"}, {"g": "Arzneimittel", "n": "Citalopram", "s": "citalopram"}, {"g": "Arzneimittel", "n": "Temesta Expidet (Lorazepam)", "s": "temesta"}, {"g": "Hormone und Verhütung", "n": "Antibabypille", "s": "antibabypille"}, {"g": "Hormone und Verhütung", "n": "Kupferspirale", "s": "kupferspirale"}, {"g": "Psychoaktive Stoffe", "n": "Meskalin", "s": "meskalin"}, {"g": "Psychoaktive Stoffe", "n": "LSD", "s": "lsd"}, {"g": "Psychoaktive Stoffe", "n": "Bilsenkraut", "s": "bilsenkraut"}, {"g": "Psychoaktive Stoffe", "n": "Ecstasy (MDMA)", "s": "mdma"}, {"g": "Psychoaktive Stoffe", "n": "Rohypnol (Flunitrazepam)", "s": "rohypnol"}];
+const NS='ksochemie-vitrinen', GET='https://abacus.jasoncameron.dev/get/'+NS+'/';
+const ARTEN=['gut','mittel','schlecht'];
+let rows=[], sortK='quote', sortDir=-1;
+
+async function wert(key){
+  try{
+    const r=await fetch(GET+key,{mode:'cors',cache:'no-store'});
+    if(!r.ok) return 0;
+    const j=await r.json();
+    return Number(j.value)||0;
+  }catch(e){ return null; }
+}
+function zeichne(){
+  const tb=document.querySelector('#tab tbody');
+  const d=[...rows].sort((a,b)=>{
+    const x=a[sortK],y=b[sortK];
+    return (typeof x==='string'? x.localeCompare(y) : x-y)*sortDir;
+  });
+  tb.innerHTML=d.map(r=>`<tr><td>${r.g}</td><td><a href="objekte/${r.s}.html">${r.n}</a></td>
+    <td>${r.gut}</td><td>${r.mittel}</td><td>${r.schlecht}</td><td>${r.sum}</td>
+    <td><div class="bar"><i style="width:${r.sum?Math.round(r.quote):0}%"></i></div>
+    ${r.sum?Math.round(r.quote)+'&thinsp;%':'&ndash;'}</td></tr>`).join('');
+  document.getElementById('tab').hidden=false;
+  document.getElementById('csv').hidden=false;
+}
+document.querySelectorAll('#tab th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k; sortDir = (k===sortK)? -sortDir : -1; sortK=k; zeichne();
+});
+document.getElementById('start').onclick=async function(){
+  this.disabled=true;
+  const prog=document.getElementById('prog');
+  const jobs=[]; OBJ.forEach(o=>ARTEN.forEach(a=>jobs.push([o,a])));
+  const map=new Map(OBJ.map(o=>[o.s,{...o,gut:0,mittel:0,schlecht:0}]));
+  let fehler=0;
+  for(let i=0;i<jobs.length;i+=25){
+    const teil=jobs.slice(i,i+25);
+    prog.textContent='Abfrage '+Math.min(i+25,jobs.length)+' von '+jobs.length+' …';
+    const res=await Promise.all(teil.map(([o,a])=>wert(o.s+'-'+a)));
+    res.forEach((v,k)=>{ if(v===null) fehler++; else map.get(teil[k][0].s)[teil[k][1]]=v; });
+    if(i+25<jobs.length) await new Promise(r=>setTimeout(r,11000));
+  }
+  rows=[...map.values()].map(r=>{
+    r.sum=r.gut+r.mittel+r.schlecht;
+    r.quote=r.sum? (r.gut+0.5*r.mittel)/r.sum*100 : 0;
+    return r;
+  });
+  prog.textContent='Fertig: '+rows.reduce((a,b)=>a+b.sum,0)+' Stimmen insgesamt'+
+                   (fehler?' ('+fehler+' Abfragen fehlgeschlagen)':'')+'.';
+  zeichne();
+};
+document.getElementById('csv').onclick=function(){
+  const z=[['Gruppe','Objekt','gut','geht so','nicht gut','Stimmen','Zustimmung %']]
+    .concat(rows.map(r=>[r.g,r.n,r.gut,r.mittel,r.schlecht,r.sum,r.sum?Math.round(r.quote):'']));
+  const t='\ufeff'+z.map(r=>r.join(';')).join('\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));
+  a.download='Bewertungen.csv'; a.click();
+};
+</script>
+</body>
+</html>
