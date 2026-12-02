@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thymolblau</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>:root{--acc:#4f7fd6;--acc2:#f2c14e}</style>
 </head>
@@ -14,10 +12,11 @@
 <div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Indikatoren</span></div>
 <h1>Thymolblau</h1>
 <p class="lead">Ein Indikator mit zwei Farbwechseln: rot, gelb und blau. Er zeigt besonders schön, wie die Farbe von der Verteilung der π-Elektronen abhängt.</p>
-<div class="facts"><div><b>Name (IUPAC)</b><span>3,3-Bis[4-hydroxy-2-methyl-<wbr>5-(propan-2-yl)phenyl]-<wbr>3<i>H</i>-2,1-benzoxathiol-<wbr>1,1-dioxid</span></div><div><b>Summenformel (neutral)</b><span>C<sub>27</sub>H<sub>30</sub>O<sub>5</sub>S</span></div><div><b>Molare Masse</b><span>466.6 g/mol</span></div><div><b>1. Umschlag</b><span>pH 1.2 (rot) bis pH 2.8 (gelb)</span></div><div><b>2. Umschlag</b><span>pH 8.0 (gelb) bis pH 9.6 (blau)</span></div><div><b>pK<sub>S</sub>-Werte</b><span>ca. 1.7 und 8.9</span></div><div><b>Absorptionsmaxima</b><span>ca. 545 nm (rot), 430 nm (gelb), 595 nm (blau)</span></div></div>
+<section class="bw" data-slug="thymolblau"></section>
+<div class="facts"><div><b>Name (IUPAC)</b><span>3,3-Bis[4-hydroxy-2-methyl-<wbr>5-(propan-2-yl)phenyl]-<wbr>3<i>H</i>-2,1-benzoxathiol-<wbr>1,1-dioxid</span></div><div><b>Summenformel (neutral)</b><span>C<sub>27</sub>H<sub>30</sub>O<sub>5</sub>S</span></div><div><b>Molare Masse</b><span>466.6 g/mol</span></div><div><b>1. Umschlag</b><span>pH 1.2 (rot) bis pH 2.8 (gelb)</span></div><div><b>2. Umschlag</b><span>pH 8.0 (gelb) bis pH 9.6 (blau)</span></div><div><b>pK<sub>S</sub>-Werte</b><span>ca. 1.7 und 8.9</span></div><div><b>Absorptionsmaxima</b><span>ca. 545 nm (rot), 430 nm (gelb), 595 nm (blau)</span></div></div>
 <h2>Was ist das?</h2>
 <p>Thymolblau gehört wie Bromthymolblau und Phenolrot zu den <b>Sulfonphthaleinen</b>. Hergestellt wird es aus <b>Thymol</b>, dem Aromastoff des Thymians, und einem Abkömmling der Benzoesäure. Durch Anfügen von zwei Brom-Atomen entsteht daraus Bromthymolblau. Als fester Stoff liegt Thymolblau, wie Bromthymolblau, in einer ringförmigen Form vor (Sultonform). In Wasser öffnet sich dieser fünfgliedrige Ring (die drei Sechsringe bleiben erhalten), und die Sulfonsäure-Gruppe liegt als Sulfonat-Gruppe (<span class="nw">–SO<sub>3</sub><sup>−</sup></span>) vor.</p>
-<p>Die Besonderheit: Thymolblau hat <b>zwei</b> Umschlagsbereiche. In der Reagenzglasreihe der Vitrine ist er von Rot bei pH 1.0 über Gelb bis zum Blau bei pH 10.0 bis 12.0 zu verfolgen.</p>
+<p>Die Besonderheit: Thymolblau hat <b>zwei</b> Umschlagsbereiche. In der Reagenzglasreihe der Vitrine ist er von Rot bei pH 1.0 über Gelb bis zum Blau bei pH 10.0 bis 12.0 zu verfolgen.</p>
 
 <h2>Drei Formen, drei Farben</h2>
 <div class="eq">1. Umschlag: &nbsp;H<sub>2</sub>Ind (rot) + H<sub>2</sub>O ⇌ HInd<sup>−</sup> (gelb) + H<sub>3</sub>O<sup>+</sup> &nbsp;&nbsp; pK<sub>S</sub> ≈ 1.7</div>
@@ -607,7 +606,7 @@ L 390.1 59.0
 L 390.1 43.4
 ' fill='#FF776B'/>
 </svg>
-<figcaption>Gelbe Form HInd<sup>−</sup> (pH 3.0 bis 8.0): eine C=O-Gruppe und eine OH-Gruppe, die Elektronen sind ungleichmässig verteilt.</figcaption></figure>
+<figcaption>Gelbe Form HInd<sup>−</sup> (pH 3.0 bis 8.0): eine C=O-Gruppe und eine OH-Gruppe, die Elektronen sind ungleichmässig verteilt.</figcaption></figure>
 <figure class="fig" style="text-align:center"><svg style="width:100%;height:auto;max-width:420px;display:block;margin:auto" version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
@@ -883,27 +882,28 @@ L 389.9 45.7
 
 <h2>Warum gerade diese Farben?</h2>
 <p>Entscheidend ist, wie gleichmässig die π-Elektronen über das Molekül verteilt sind. Je gleichmässiger, desto kleiner die Energielücke zwischen HOMO und LUMO, und desto längerwelliges Licht wird absorbiert.</p>
-<p><b>Gelbe Form:</b> An einem Ende sitzt eine C=O-Gruppe, die Elektronen anzieht, am anderen Ende eine OH-Gruppe, die nur wenig Elektronen abgibt. Das π-System erstreckt sich zwar über beide Sechsringe, die Elektronen sind aber ungleichmässig verteilt: Es gibt nur eine sinnvolle Grenzformel ohne Ladungstrennung. Die Energielücke ist gross, absorbiert wird blaues Licht um 430 nm: Die Lösung ist gelb.</p>
-<p><b>Rote Form:</b> In stark saurer Lösung wird auch das Sauerstoff-Atom der C=O-Gruppe protoniert. Jetzt tragen beide Ringe eine OH-Gruppe, und die positive Ladung kann ebenso gut am einen wie am anderen Ende formuliert werden. Es gibt zwei gleichwertige Grenzformeln, die Elektronen verteilen sich über beide Ringe. Absorbiert wird grünes Licht um 545 nm: Die Lösung ist rot.</p>
-<p><b>Blaue Form:</b> In basischer Lösung gibt die OH-Gruppe ihr Proton ab. Das O<sup>−</sup> ist ein starker Elektronen-Donator, und die negative Ladung verteilt sich auf beide Sauerstoff-Atome. Wieder gibt es zwei gleichwertige Grenzformeln. Absorbiert wird oranges Licht um 595 nm: Die Lösung ist blau.</p>
+<p><b>Gelbe Form:</b> An einem Ende sitzt eine C=O-Gruppe, die Elektronen anzieht, am anderen Ende eine OH-Gruppe, die nur wenig Elektronen abgibt. Das π-System erstreckt sich zwar über beide Sechsringe, die Elektronen sind aber ungleichmässig verteilt: Es gibt nur eine sinnvolle Grenzformel ohne Ladungstrennung. Die Energielücke ist gross, absorbiert wird blaues Licht um 430 nm: Die Lösung ist gelb.</p>
+<p><b>Rote Form:</b> In stark saurer Lösung wird auch das Sauerstoff-Atom der C=O-Gruppe protoniert. Jetzt tragen beide Ringe eine OH-Gruppe, und die positive Ladung kann ebenso gut am einen wie am anderen Ende formuliert werden. Es gibt zwei gleichwertige Grenzformeln, die Elektronen verteilen sich über beide Ringe. Absorbiert wird grünes Licht um 545 nm: Die Lösung ist rot.</p>
+<p><b>Blaue Form:</b> In basischer Lösung gibt die OH-Gruppe ihr Proton ab. Das O<sup>−</sup> ist ein starker Elektronen-Donator, und die negative Ladung verteilt sich auf beide Sauerstoff-Atome. Wieder gibt es zwei gleichwertige Grenzformeln. Absorbiert wird oranges Licht um 595 nm: Die Lösung ist blau.</p>
 <p>Die gelbe Form in der Mitte ist also die «unsymmetrische», die beiden äusseren Formen sind «symmetrisch» und absorbieren längerwelliges Licht.</p>
 
 <h2>Ausprobieren</h2>
 <figure class="fig"><div id="ind"></div>
-<figcaption>Modell mit vereinfachten Farben und Spektren, berechnet mit pK<sub>S</sub> = 1.7 und 8.9. Zwischen pH 3.0 und 8.0 ändert sich nichts: In diesem Bereich liegt fast nur die gelbe Form vor.</figcaption></figure>
+<figcaption>Modell mit vereinfachten Farben und Spektren, berechnet mit pK<sub>S</sub> = 1.7 und 8.9. Zwischen pH 3.0 und 8.0 ändert sich nichts: In diesem Bereich liegt fast nur die gelbe Form vor.</figcaption></figure>
 
 <h2>Vergleich mit Bromthymolblau</h2>
-<p>Bromthymolblau unterscheidet sich von Thymolblau nur durch zwei Brom-Atome neben den Sauerstoff-Atomen. Sie ziehen Elektronendichte ab und machen die OH-Gruppe saurer. Der Umschlag von Gelb nach Blau verschiebt sich dadurch um fast zwei pH-Einheiten: von pH 8.0 bis 9.6 (Thymolblau) zu pH 6.0 bis 7.6 (Bromthymolblau).</p>
+<p>Bromthymolblau unterscheidet sich von Thymolblau nur durch zwei Brom-Atome neben den Sauerstoff-Atomen. Sie ziehen Elektronendichte ab und machen die OH-Gruppe saurer. Der Umschlag von Gelb nach Blau verschiebt sich dadurch um fast zwei pH-Einheiten: von pH 8.0 bis 9.6 (Thymolblau) zu pH 6.0 bis 7.6 (Bromthymolblau).</p>
 
 <h2>Verwendung</h2>
 <p>Mit seinem zweiten Umschlag eignet sich Thymolblau, ähnlich wie Phenolphthalein, für die Titration schwacher Säuren mit starken Basen. Wegen seiner beiden Farbwechsel ist es ausserdem ein häufiger Bestandteil von Universalindikatoren.</p>
 
 <section class="think">
 <h2>Weiterdenken</h2>
-<details><summary>Welche Farbe hat eine Thymolblau-Lösung mit pH 5.0, welche mit pH 2.0?</summary><p>Bei pH 5.0 gelb. Bei pH 2.0 liegt der pH-Wert im ersten Umschlagsbereich, beide Formen sind vorhanden, und die Lösung ist orange.</p></details>
+<details><summary>Welche Farbe hat eine Thymolblau-Lösung mit pH 5.0, welche mit pH 2.0?</summary><p>Bei pH 5.0 gelb. Bei pH 2.0 liegt der pH-Wert im ersten Umschlagsbereich, beide Formen sind vorhanden, und die Lösung ist orange.</p></details>
 <details><summary>Warum hat die rote Form eine positive Ladung, obwohl das Molekül insgesamt neutral ist?</summary><p>Die Sulfonat-Gruppe trägt eine negative Ladung, der Rest des Moleküls eine positive. Ein solches Teilchen mit getrennten Ladungen heisst Zwitterion.</p></details>
 <details><summary>Warum ist es kein Zufall, dass die beiden äusseren Formen langwelliger absorbieren als die mittlere?</summary><p>In der roten und in der blauen Form gibt es jeweils zwei gleichwertige Grenzformeln. Die Elektronen verteilen sich gleichmässig über das ganze π-System, und die Energielücke wird klein. In der gelben Form fehlt diese Symmetrie.</p></details>
 </section>
+<section class="bw" data-slug="thymolblau"></section>
 <section class="src">
 <h2>Quellen und mehr</h2>
 <ul><li><a href="https://de.wikipedia.org/wiki/Thymolblau">Thymolblau – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Bromthymolblau">Bromthymolblau – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Indikator_(Chemie)">Indikator (Chemie) – Wikipedia</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Thymol-blue">Thymolblau – PubChem (englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Thymol">Thymol – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Mesomerie">Mesomerie – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/S%C3%A4ure-Base-Indikator">Säure-Base-Indikator – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Henderson-Hasselbalch-Gleichung">Henderson-Hasselbalch-Gleichung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Konjugation_(Chemie)">Konjugation (Chemie) – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Komplement%C3%A4rfarbe">Komplementärfarbe – Wikipedia</a></li></ul>
@@ -911,6 +911,7 @@ L 389.9 45.7
 <p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
 </main>
 <script src="../indikator.js"></script>
+<script src="../bewertung.js"></script>
 <script>{
 Indikator(document.getElementById('ind'),{start:2.0,
 systems:[{name:'Thymolblau',pKs:[1.7,8.9],c:1.2,forms:[{name:'H₂Ind',rgb:[200,30,70],lam:545,w:40,eps:1},{name:'HInd⁻',rgb:[240,195,50],lam:430,w:38,eps:.75},{name:'Ind²⁻',rgb:[40,80,190],lam:595,w:45,eps:1.1}]}],

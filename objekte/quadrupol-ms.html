@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quadrupol-Massenspektrometer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>:root{--acc:#4fd1b5;--acc2:#f2c14e}
 .cv{position:relative;aspect-ratio:16/9}
@@ -33,8 +31,10 @@
 <h1>Quadrupol-Massen&shy;spektrometer</h1>
 <p class="lead">Eine Waage für einzelne Moleküle: Sie werden in Ionen verwandelt, im Vakuum nach Masse und Ladung sortiert und einzeln gezählt.</p>
 
+<section class="bw" data-slug="quadrupol-ms"></section>
 <div class="facts">
 <div><b>Hersteller des Modells</b><span>SCIEX, Toronto (Kanada)</span></div>
+
 <div><b>Bauart</b><span>Triple-Quadrupol (LC-MS/MS): drei Quadrupole hintereinander</span></div>
 <div><b>Ionisierung</b><span>Elektrospray-Ionisation (ESI) bei Atmosphärendruck</span></div>
 <div><b>Druck im Analysator</b><span>ca. 10<sup>−5</sup> mbar (Hochvakuum)</span></div>
@@ -53,12 +53,12 @@
 
 <figure class="fig">
 <div class="ms"><svg id="spec" aria-label="Massenspektrum von Koffein"></svg></div>
-<figcaption>Vereinfachtes ESI-Massenspektrum von Koffein (C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>, M = 194.08 u). Das stärkste Signal stammt vom protonierten Molekül [M+H]<sup>+</sup>. Das kleine Signal eine Einheit daneben stammt von Molekülen mit einem <sup>13</sup>C-Atom (natürlicher Anteil 1.1 % pro C-Atom). Häufig tritt auch ein Natrium-Addukt [M+Na]<sup>+</sup> auf.</figcaption>
+<figcaption>Vereinfachtes ESI-Massenspektrum von Koffein (C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>, M = 194.08 u). Das stärkste Signal stammt vom protonierten Molekül [M+H]<sup>+</sup>. Das kleine Signal eine Einheit daneben stammt von Molekülen mit einem <sup>13</sup>C-Atom (natürlicher Anteil 1.1 % pro C-Atom). Häufig tritt auch ein Natrium-Addukt [M+Na]<sup>+</sup> auf.</figcaption>
 </figure>
 
 <h2>Was bedeutet m/z?</h2>
-<p><b>m</b> ist die Masse des Ions in der atomaren Masseneinheit u (1 u = 1/12 der Masse eines <sup>12</sup>C-Atoms = 1.661·10<sup>−27</sup> kg). <b>z</b> ist die Ladungszahl, also die Anzahl Elementarladungen, die das Ion trägt. Ein Massenspektrometer misst nie die Masse allein, sondern immer das Verhältnis beider Grössen: Ein einfach geladenes Ion der Masse 500 u und ein doppelt geladenes Ion der Masse 1000 u landen beide bei m/z = 500.</p>
-<p>Was zunächst wie ein Nachteil aussieht, ist bei der Elektrospray-Ionisation ein grosser Vorteil: Grosse Biomoleküle nehmen viele Protonen auf. Ein Protein der Masse 20 000 u mit 20 zusätzlichen Protonen erscheint bei m/z = (20 000 + 20 · 1.007) / 20 ≈ 1001. So können auch riesige Moleküle mit einem Gerät gemessen werden, dessen Messbereich nur bis zu einigen Tausend m/z reicht.</p>
+<p><b>m</b> ist die Masse des Ions in der atomaren Masseneinheit u (1 u = 1/12 der Masse eines <sup>12</sup>C-Atoms = 1.661·10<sup>−27</sup> kg). <b>z</b> ist die Ladungszahl, also die Anzahl Elementarladungen, die das Ion trägt. Ein Massenspektrometer misst nie die Masse allein, sondern immer das Verhältnis beider Grössen: Ein einfach geladenes Ion der Masse 500 u und ein doppelt geladenes Ion der Masse 1000 u landen beide bei m/z = 500.</p>
+<p>Was zunächst wie ein Nachteil aussieht, ist bei der Elektrospray-Ionisation ein grosser Vorteil: Grosse Biomoleküle nehmen viele Protonen auf. Ein Protein der Masse 20 000 u mit 20 zusätzlichen Protonen erscheint bei m/z = (20 000 + 20 · 1.007) / 20 ≈ 1001. So können auch riesige Moleküle mit einem Gerät gemessen werden, dessen Messbereich nur bis zu einigen Tausend m/z reicht.</p>
 
 <h2>Unser Modell: von links nach rechts</h2>
 <p>In der Vitrine liegt der aufgeschnittene Ionenpfad eines Triple-Quadrupol-Geräts. Vom Eintritt bis zum Detektor legen die Ionen mehrere Dezimeter zurück, und das in wenigen Millisekunden.</p>
@@ -129,7 +129,7 @@
 <div class="cv"><canvas id="c"></canvas></div>
 <div class="ctrl"><label for="s">Spannung U und V <input id="s" type="range" min="20" max="52" step="1" value="32"></label></div>
 <div class="det" id="det"></div>
-<figcaption>Modell (Seitenansicht, x-Richtung) mit Ionen aus Luft. Die Flugbahnen werden mit den physikalischen Bewegungsgleichungen im Quadrupolfeld berechnet. Ionen auf instabilen Bahnen prallen an die Stäbe. Die Massen liegen hier weit auseinander; echte Geräte trennen auch Ionen, die sich nur um 1 u unterscheiden.</figcaption>
+<figcaption>Modell (Seitenansicht, x-Richtung) mit Ionen aus Luft. Die Flugbahnen werden mit den physikalischen Bewegungsgleichungen im Quadrupolfeld berechnet. Ionen auf instabilen Bahnen prallen an die Stäbe. Die Massen liegen hier weit auseinander; echte Geräte trennen auch Ionen, die sich nur um 1 u unterscheiden.</figcaption>
 </figure>
 
 <h2>Drei Quadrupole: Tandem-Massenspektrometrie</h2>
@@ -138,7 +138,7 @@
 <div class="mrm" id="mrm"></div>
 <figcaption>MRM-Messung (Multiple Reaction Monitoring) von Koffein, vereinfacht. Gemessen wird nur, was beide Filter passiert: ein Ion mit m/z 195, das in ein Fragment mit m/z 138 zerfällt.</figcaption>
 </figure>
-<p>In Q1 wird das protonierte Koffein-Molekül (m/z 195) ausgewählt. In Q2 zerbricht es durch Stösse mit Stickstoff-Molekülen, unter anderem unter Abspaltung von Methylisocyanat (CH<sub>3</sub>NCO, 57 u), zu einem Fragment mit m/z 138. Q3 lässt nur dieses Fragment durch. Andere Stoffe in der Probe, die zufällig ebenfalls bei m/z 195 auftreten, zerfallen in der Regel in andere Bruchstücke und werden deshalb nicht mitgezählt. Diese doppelte Filterung macht Triple-Quadrupol-Geräte zum Standardwerkzeug für <b>Dopingkontrollen</b>, das <b>Neugeborenen-Screening</b> auf Stoffwechselkrankheiten, die Bestimmung von <b>Medikamentenspiegeln</b> im Blut und den Nachweis von <b>Pestizidrückständen</b> in Lebensmitteln.</p>
+<p>In Q1 wird das protonierte Koffein-Molekül (m/z 195) ausgewählt. In Q2 zerbricht es durch Stösse mit Stickstoff-Molekülen, unter anderem unter Abspaltung von Methylisocyanat (CH<sub>3</sub>NCO, 57 u), zu einem Fragment mit m/z 138. Q3 lässt nur dieses Fragment durch. Andere Stoffe in der Probe, die zufällig ebenfalls bei m/z 195 auftreten, zerfallen in der Regel in andere Bruchstücke und werden deshalb nicht mitgezählt. Diese doppelte Filterung macht Triple-Quadrupol-Geräte zum Standardwerkzeug für <b>Dopingkontrollen</b>, das <b>Neugeborenen-Screening</b> auf Stoffwechselkrankheiten, die Bestimmung von <b>Medikamentenspiegeln</b> im Blut und den Nachweis von <b>Pestizidrückständen</b> in Lebensmitteln.</p>
 
 <h2>Der Detektor: ein Elektronenvervielfacher</h2>
 <p>Ein einzelnes Ion trägt nur eine Ladung von 1.6·10<sup>−19</sup> C, viel zu wenig für eine direkte Messung. Am Ende des Ionenpfads lenkt deshalb eine Elektrode (Deflektor) die Ionen seitlich aus dem Strahl in den Eingang eines <b>Kanal-Elektronenvervielfachers</b> (engl. Channel Electron Multiplier, CEM). Durch diesen seitlichen Versatz erreichen neutrale Teilchen und Licht, die geradeaus weiterfliegen, den Detektor nicht. Das verringert das Rauschen.</p>
@@ -150,12 +150,13 @@
 
 <section class="think">
 <h2>Weiterdenken</h2>
-<details><summary>Warum braucht ein Massenspektrometer Hochvakuum?</summary><p>Die Ionen müssen ohne Zusammenstösse durch das Gerät fliegen. Bei Normaldruck legt ein Teilchen zwischen zwei Stössen nur rund 0.07 µm zurück, bei 10<sup>−5</sup> mbar dagegen mehrere Meter. Einzige Ausnahme ist die Kollisionszelle, in der Stösse gerade erwünscht sind.</p></details>
-<details><summary>Ein doppelt geladenes Ion hat die Masse 56 u. Wo erscheint es im Spektrum?</summary><p>Bei m/z = 56/2 = 28, also an derselben Stelle wie N<sub>2</sub><sup>+</sup>. Ein Quadrupol unterscheidet nur nach dem Verhältnis von Masse zu Ladung.</p></details>
+<details><summary>Warum braucht ein Massenspektrometer Hochvakuum?</summary><p>Die Ionen müssen ohne Zusammenstösse durch das Gerät fliegen. Bei Normaldruck legt ein Teilchen zwischen zwei Stössen nur rund 0.07 µm zurück, bei 10<sup>−5</sup> mbar dagegen mehrere Meter. Einzige Ausnahme ist die Kollisionszelle, in der Stösse gerade erwünscht sind.</p></details>
+<details><summary>Ein doppelt geladenes Ion hat die Masse 56 u. Wo erscheint es im Spektrum?</summary><p>Bei m/z = 56/2 = 28, also an derselben Stelle wie N<sub>2</sub><sup>+</sup>. Ein Quadrupol unterscheidet nur nach dem Verhältnis von Masse zu Ladung.</p></details>
 <details><summary>Bromthymolblau zeigt im Spektrum (negativ geladene Ionen, [M−H]<sup>−</sup>) drei Signale bei m/z 621, 623 und 625 im Verhältnis 1 : 2 : 1. Warum?</summary><p>Das Molekül enthält zwei Brom-Atome. Natürliches Brom besteht fast je zur Hälfte aus den Isotopen <sup>79</sup>Br und <sup>81</sup>Br. Möglich sind die Kombinationen 79/79, 79/81, 81/79 und 81/81. Die mittlere Masse kommt auf zwei Arten zustande und ist deshalb doppelt so häufig. Solche Isotopenmuster verraten, wie viele Brom- oder Chlor-Atome ein Molekül enthält.</p></details>
 <details><summary>Was passiert, wenn an einem Quadrupol nur Wechselspannung anliegt?</summary><p>Dann fehlt der Tiefpass: Alle Ionen oberhalb einer bestimmten Masse kommen durch. So arbeiten Q0 und die Kollisionszelle Q2: Sie leiten die Ionen weiter, ohne zu filtern.</p></details>
 </section>
 
+<section class="bw" data-slug="quadrupol-ms"></section>
 <section class="src">
 <h2>Quellen und mehr</h2>
 <ul>
@@ -276,5 +277,6 @@ function loop(){esiStep();qStep();cStep();if(!red)requestAnimationFrame(loop)}
 esiSize();qSize();cSize();drawSpec();drawMrm();
 if(red){for(let i=0;i<300;i++){esiStep();qStep()}ct=NB*40+20;cStep()}else loop();
 }</script>
+<script src="../bewertung.js"></script>
 </body>
 </html>

@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gelber Calcit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>:root{--acc:#e3b64a;--acc2:#f2c14e}.dbr svg{width:100%;height:auto;display:block;background:#0a0f13;border-radius:10px}</style>
 </head>
@@ -14,7 +12,8 @@
 <div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Minerale</span></div>
 <h1>Gelber Calcit</h1>
 <p class="lead">Ein durchsichtiger Calcit-Kristall zeigt alles doppelt: Licht wird darin in zwei Strahlen aufgespalten. Chemisch ist er dasselbe wie Kalkstein und Marmor.</p>
-<div class="facts"><div><b>Formel</b><span>CaCO<sub>3</sub> (Calciumcarbonat)</span></div><div><b>Kristallsystem</b><span>trigonal; spaltet in Rhomboeder</span></div><div><b>Mohs-Härte</b><span>3 (Vergleichsmineral der Skala)</span></div><div><b>Dichte</b><span>2.7 g/cm<sup>3</sup></span></div><div><b>Besonderheit</b><span>starke Doppelbrechung</span></div><div><b>Farbe</b><span>farblos; gelb durch Spuren von Fremd-Ionen</span></div></div>
+<section class="bw" data-slug="calcit"></section>
+<div class="facts"><div><b>Formel</b><span>CaCO<sub>3</sub> (Calciumcarbonat)</span></div><div><b>Kristallsystem</b><span>trigonal; spaltet in Rhomboeder</span></div><div><b>Mohs-Härte</b><span>3 (Vergleichsmineral der Skala)</span></div><div><b>Dichte</b><span>2.7 g/cm<sup>3</sup></span></div><div><b>Besonderheit</b><span>starke Doppelbrechung</span></div><div><b>Farbe</b><span>farblos; gelb durch Spuren von Fremd-Ionen</span></div></div>
 <h2>Was ist das?</h2>
 <p>Calcit ist eines der häufigsten Minerale überhaupt. Er besteht aus Calcium-Ionen (Ca<sup>2+</sup>) und Carbonat-Ionen (CO<sub>3</sub><sup>2−</sup>) und ist der Hauptbestandteil von Kalkstein, Marmor, Kreide, Tropfsteinen und vielen Muschelschalen. Grosse Teile des Juras und der Alpen bestehen aus Kalkstein. Reiner Calcit ist farblos; die gelbe bis honigbraune Farbe stammt von Spuren eingebauter Fremd-Ionen, zum Beispiel von Eisen.</p>
 <p>Calcit hat eine perfekte <b>Spaltbarkeit</b>: Er bricht immer entlang von drei Ebenen und zerfällt dabei in schiefwinklige «Würfel», sogenannte Rhomboeder. Auch das Stück in der Vitrine hat diese typische Form.</p>
@@ -37,6 +36,7 @@
 <details><summary>Warum ist Calcit mit einem Messer leicht zu ritzen, Quarz aber nicht?</summary><p>Calcit ist ein Ionengitter mit vergleichsweise schwachen Kräften zwischen den Schichten (Mohs-Härte 3). Quarz ist ein Atomgitter aus starken Elektronenpaarbindungen (Mohs-Härte 7).</p></details>
 <details><summary>Wie lässt sich Kalk im Wasserkocher entfernen?</summary><p>Mit einer Säure, etwa Essig oder Zitronensäure. Das Calciumcarbonat reagiert zu löslichen Calciumsalzen und Kohlenstoffdioxid.</p></details>
 </section>
+<section class="bw" data-slug="calcit"></section>
 <section class="src">
 <h2>Quellen und mehr</h2>
 <ul><li><a href="https://de.wikipedia.org/wiki/Calcit">Calcit – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Doppelbrechung">Doppelbrechung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Sonnenstein_(Navigation)">Sonnenstein (Navigation) – Wikipedia</a></li><li><a href="https://www.webmineral.com/data/Calcite.shtml">Calcite – Mineraldaten (webmineral.com, englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Mohs-H%C3%A4rte">Mohs-Härte – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Spaltbarkeit">Spaltbarkeit – Wikipedia</a></li><li><a href="https://doi.org/10.1098/rstb.2010.0186">Horváth et al. (2011): On the trail of Vikings with polarized skylight, Phil. Trans. R. Soc. B</a></li><li><a href="https://de.wikipedia.org/wiki/Karst">Karst – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Tropfstein">Tropfstein – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Nicolsches_Prisma">Nicolsches Prisma – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Kalkstein">Kalkstein – Wikipedia</a></li></ul>
@@ -44,6 +44,7 @@
 <p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
 </main>
 
+<script src="../bewertung.js"></script>
 <script>{
 const sv=document.getElementById('dbr'),r=document.getElementById('rot');
 function draw(){const a=+r.value*Math.PI/180,dx=Math.cos(a)*30,dy=Math.sin(a)*30;

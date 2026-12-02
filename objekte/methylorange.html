@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Methylorange</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Sora:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <style>:root{--acc:#f0884a;--acc2:#f2c14e}</style>
 </head>
@@ -13,8 +11,9 @@
 <main>
 <div class="top"><a href="../index.html">← Alle Vitrinenobjekte</a><span class="tag">Indikatoren</span></div>
 <h1>Methylorange</h1>
-<p class="lead">Rot im Sauren, gelborange im Neutralen und Basischen: Methylorange schlägt schon bei pH 3.1 bis 4.4 um und gehört zu den Azofarbstoffen.</p>
-<div class="facts"><div><b>Name (IUPAC)</b><span>Natrium-4-{(<i>E</i>)-[4-(dimethylamino)<wbr>phenyl]<wbr>diazenyl}<wbr>benzolsulfonat</span></div><div><b>Summenformel</b><span>C<sub>14</sub>H<sub>14</sub>N<sub>3</sub>NaO<sub>3</sub>S</span></div><div><b>Molare Masse</b><span>327.3 g/mol</span></div><div><b>Umschlagsbereich</b><span>pH 3.1 (rot) bis pH 4.4 (gelborange)</span></div><div><b>pK<sub>S</sub></b><span>ca. 3.5</span></div><div><b>Absorptionsmaxima</b><span>ca. 505 nm (rote Form), ca. 465 nm (gelbe Form)</span></div></div>
+<p class="lead">Rot im Sauren, gelborange im Neutralen und Basischen: Methylorange schlägt schon bei pH 3.1 bis 4.4 um und gehört zu den Azofarbstoffen.</p>
+<section class="bw" data-slug="methylorange"></section>
+<div class="facts"><div><b>Name (IUPAC)</b><span>Natrium-4-{(<i>E</i>)-[4-(dimethylamino)<wbr>phenyl]<wbr>diazenyl}<wbr>benzolsulfonat</span></div><div><b>Summenformel</b><span>C<sub>14</sub>H<sub>14</sub>N<sub>3</sub>NaO<sub>3</sub>S</span></div><div><b>Molare Masse</b><span>327.3 g/mol</span></div><div><b>Umschlagsbereich</b><span>pH 3.1 (rot) bis pH 4.4 (gelborange)</span></div><div><b>pK<sub>S</sub></b><span>ca. 3.5</span></div><div><b>Absorptionsmaxima</b><span>ca. 505 nm (rote Form), ca. 465 nm (gelbe Form)</span></div></div>
 <h2>Was ist das?</h2>
 <p>Methylorange ist ein <b>Azofarbstoff</b>. Typisch für diese Farbstoffklasse ist die <b>Azogruppe</b> <span class="nw">–N=N–</span>, die zwei aromatische Ringe miteinander verbindet. Hergestellt wird Methylorange aus zwei Bausteinen: Sulfanilsäure (einer Benzolsulfonsäure mit Aminogruppe) und <i>N,N</i>-Dimethylanilin. Die Sulfanilsäure wird zuerst mit Natriumnitrit in saurer Lösung in ein sehr reaktives Zwischenprodukt umgewandelt, das sich dann mit dem zweiten Baustein verbindet. Diese «Azokupplung» ist ein beliebter Schulversuch. Im Handel ist Methylorange als orangefarbenes Natriumsalz erhältlich. Es ist giftig beim Verschlucken.</p>
 <p>Weil die N=N-Doppelbindung nicht frei drehbar ist, gibt es zwei Anordnungen: Bei der (<i>E</i>)-Form liegen die beiden Ringe auf gegenüberliegenden Seiten der Doppelbindung, bei der (<i>Z</i>)-Form auf derselben Seite. Stabil ist die gestreckte (<i>E</i>)-Form, in der sich die Ringe nicht gegenseitig im Weg sind.</p>
@@ -280,10 +279,10 @@ L 38.7 169.5
 ' fill='#FF776B'/>
 </svg>
 <figcaption>Basenform (gelborange), (<i>E</i>)-Anordnung an der N=N-Doppelbindung.</figcaption></figure>
-<p>Oberhalb von pH 4.4 liegt Methylorange als Anion vor. Das π-System erstreckt sich über beide Ringe und die Azogruppe. An einem Ende sitzt die Dimethylaminogruppe, deren Stickstoff-Atom ein freies Elektronenpaar in das π-System einbringt (Elektronen-Donator). Die Moleküle absorbieren blaues Licht um 465 nm, die Lösung erscheint gelborange.</p>
+<p>Oberhalb von pH 4.4 liegt Methylorange als Anion vor. Das π-System erstreckt sich über beide Ringe und die Azogruppe. An einem Ende sitzt die Dimethylaminogruppe, deren Stickstoff-Atom ein freies Elektronenpaar in das π-System einbringt (Elektronen-Donator). Die Moleküle absorbieren blaues Licht um 465 nm, die Lösung erscheint gelborange.</p>
 
 <h2>Rot: die Säureform</h2>
-<p>Unterhalb von pH 3.1 wird ein Proton an ein Stickstoff-Atom der Azogruppe gebunden:</p>
+<p>Unterhalb von pH 3.1 wird ein Proton an ein Stickstoff-Atom der Azogruppe gebunden:</p>
 <div class="eq">HInd (rot) + H<sub>2</sub>O ⇌ Ind<sup>−</sup> (gelborange) + H<sub>3</sub>O<sup>+</sup> &nbsp;&nbsp; pK<sub>S</sub> ≈ 3.5</div>
 <p>Die positive Ladung, die dabei entsteht, bleibt nicht an einem Ort. Sie kann sowohl am Stickstoff-Atom der Azogruppe als auch am Stickstoff-Atom der Dimethylaminogruppe formuliert werden:</p>
 <div class="mol"><figure><svg style="width:100%;height:auto;" version='1.1' baseProfile='full'
@@ -867,21 +866,22 @@ L 236.8 200.1
 ' fill='#DBE5ED'/>
 </svg>
 <figcaption>Grenzformel 2: Ladung an der Dimethylaminogruppe</figcaption></figure></div>
-<p>Weil sich die positive Ladung auf zwei Stickstoff-Atome an entgegengesetzten Enden verteilt, werden die π-Elektronen gleichmässiger über das ganze Molekül verschoben. Die Energielücke zwischen HOMO und LUMO wird kleiner, und das Absorptionsmaximum verschiebt sich zu grösserer Wellenlänge: Absorbiert wird jetzt blaugrünes Licht um 505 nm, die Lösung erscheint <b>rot</b>. Interessant ist der Vergleich mit Bromthymolblau: Dort ist die Basenform die «gleichmässigere» und damit langwelliger absorbierende Form, bei Methylorange ist es die Säureform.</p>
+<p>Weil sich die positive Ladung auf zwei Stickstoff-Atome an entgegengesetzten Enden verteilt, werden die π-Elektronen gleichmässiger über das ganze Molekül verschoben. Die Energielücke zwischen HOMO und LUMO wird kleiner, und das Absorptionsmaximum verschiebt sich zu grösserer Wellenlänge: Absorbiert wird jetzt blaugrünes Licht um 505 nm, die Lösung erscheint <b>rot</b>. Interessant ist der Vergleich mit Bromthymolblau: Dort ist die Basenform die «gleichmässigere» und damit langwelliger absorbierende Form, bei Methylorange ist es die Säureform.</p>
 
 <h2>Ausprobieren</h2>
 <figure class="fig"><div id="ind"></div>
-<figcaption>Modell mit vereinfachten Farben und Spektren. Der Farbwechsel ist kleiner als bei anderen Indikatoren, weil beide Formen farbig sind und ihre Absorptionsmaxima nur rund 40 nm auseinanderliegen.</figcaption></figure>
+<figcaption>Modell mit vereinfachten Farben und Spektren. Der Farbwechsel ist kleiner als bei anderen Indikatoren, weil beide Formen farbig sind und ihre Absorptionsmaxima nur rund 40 nm auseinanderliegen.</figcaption></figure>
 
 <h2>Verwendung</h2>
-<p>Methylorange eignet sich für Titrationen, deren Äquivalenzpunkt im sauren Bereich liegt, etwa für die Titration von Ammoniak oder Natriumcarbonat mit Salzsäure. In der Wasseranalytik wird mit Salzsäure bis pH 4.3 titriert, um die <b>Säurekapazität</b> eines Wassers zu bestimmen. Sie zeigt an, wie viel Hydrogencarbonat ein Wasser enthält, und hängt eng mit der Karbonathärte zusammen. Früher wurde dieser Wert nach dem Indikator «m-Wert» (Methylorange-Wert) genannt.</p>
+<p>Methylorange eignet sich für Titrationen, deren Äquivalenzpunkt im sauren Bereich liegt, etwa für die Titration von Ammoniak oder Natriumcarbonat mit Salzsäure. In der Wasseranalytik wird mit Salzsäure bis pH 4.3 titriert, um die <b>Säurekapazität</b> eines Wassers zu bestimmen. Sie zeigt an, wie viel Hydrogencarbonat ein Wasser enthält, und hängt eng mit der Karbonathärte zusammen. Früher wurde dieser Wert nach dem Indikator «m-Wert» (Methylorange-Wert) genannt.</p>
 
 <section class="think">
 <h2>Weiterdenken</h2>
-<details><summary>Warum eignet sich Methylorange nicht für die Titration von Essigsäure mit Natronlauge?</summary><p>Der Äquivalenzpunkt liegt bei etwa pH 8.7. Methylorange schlägt aber schon bei pH 3.1 bis 4.4 um, also lange bevor die Essigsäure neutralisiert ist.</p></details>
+<details><summary>Warum eignet sich Methylorange nicht für die Titration von Essigsäure mit Natronlauge?</summary><p>Der Äquivalenzpunkt liegt bei etwa pH 8.7. Methylorange schlägt aber schon bei pH 3.1 bis 4.4 um, also lange bevor die Essigsäure neutralisiert ist.</p></details>
 <details><summary>Warum ist die (<i>E</i>)-Form stabiler als die (<i>Z</i>)-Form?</summary><p>In der (<i>Z</i>)-Form liegen beide Ringe auf derselben Seite der N=N-Doppelbindung und behindern sich gegenseitig. Das Molekül kann nicht mehr eben sein, und das π-System wird gestört. Durch Licht kann die (<i>E</i>)-Form kurzzeitig in die (<i>Z</i>)-Form umgewandelt werden. Solche «molekularen Lichtschalter» werden in der Forschung genutzt.</p></details>
-<details><summary>Methylorange und Bromthymolblau werden gemischt. Welche Farbe hat die Mischung bei pH 5.0?</summary><p>Methylorange ist bei pH 5.0 gelborange, Bromthymolblau gelb. Die Mischung erscheint gelb bis gelborange. Bei pH 8.0 käme das Blau von Bromthymolblau dazu, und die Mischung würde grün. So funktionieren Mischindikatoren.</p></details>
+<details><summary>Methylorange und Bromthymolblau werden gemischt. Welche Farbe hat die Mischung bei pH 5.0?</summary><p>Methylorange ist bei pH 5.0 gelborange, Bromthymolblau gelb. Die Mischung erscheint gelb bis gelborange. Bei pH 8.0 käme das Blau von Bromthymolblau dazu, und die Mischung würde grün. So funktionieren Mischindikatoren.</p></details>
 </section>
+<section class="bw" data-slug="methylorange"></section>
 <section class="src">
 <h2>Quellen und mehr</h2>
 <ul><li><a href="https://de.wikipedia.org/wiki/Methylorange">Methylorange – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Azofarbstoffe">Azofarbstoffe – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/S%C3%A4urekapazit%C3%A4t">Säurekapazität – Wikipedia</a></li><li><a href="https://pubchem.ncbi.nlm.nih.gov/compound/Methyl-orange">Methylorange – PubChem (englisch)</a></li><li><a href="https://de.wikipedia.org/wiki/Azokupplung">Azokupplung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Diazoniumverbindungen">Diazoniumverbindungen – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Sulfanils%C3%A4ure">Sulfanilsäure – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Azobenzol">Azobenzol – Wikipedia (E/Z-Isomerie, Photoschalter)</a></li><li><a href="https://de.wikipedia.org/wiki/Karbonath%C3%A4rte">Karbonathärte – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/S%C3%A4ure-Base-Indikator">Säure-Base-Indikator – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Henderson-Hasselbalch-Gleichung">Henderson-Hasselbalch-Gleichung – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Konjugation_(Chemie)">Konjugation (Chemie) – Wikipedia</a></li><li><a href="https://de.wikipedia.org/wiki/Komplement%C3%A4rfarbe">Komplementärfarbe – Wikipedia</a></li></ul>
@@ -889,6 +889,7 @@ L 236.8 200.1
 <p class="foot">Fachschaft Chemie · Vitrinenobjekte</p>
 </main>
 <script src="../indikator.js"></script>
+<script src="../bewertung.js"></script>
 <script>{
 Indikator(document.getElementById('ind'),{start:3.5,barNote:'Anteile von Säureform (rot) und Basenform (gelborange)',
 systems:[{name:'Methylorange',pKs:[3.5],c:1.2,forms:[{name:'HInd',rgb:[215,45,55],lam:505,w:42,eps:1},{name:'Ind⁻',rgb:[240,165,35],lam:465,w:48,eps:.8}]}],
